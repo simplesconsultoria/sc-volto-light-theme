@@ -89,7 +89,7 @@ jobs:
       # packages), plus the folders no app owns. The showcase add-on is not
       # published, so repository.toml does not list it: the frontend watches
       # it here.
-      - uses: dorny/paths-filter@v4.0.1
+      - uses: dorny/paths-filter@v4.0.3
         id: filter
         with:
           filters: |
