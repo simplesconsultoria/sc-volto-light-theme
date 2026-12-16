@@ -7,6 +7,101 @@
 -->
 
 <!-- towncrier release notes start -->
+## 1.0.0b1 (2026-12-16)
+
+### sc.voltolighttheme
+
+
+#### Breaking changes:
+
+- Removed the `sc.voltolighttheme:initial` profile and the example content from the package: they belong to the demo site of this repository, now as the `demo:initial` profile of the `backend` app. Projects that applied `sc.voltolighttheme:initial` to create example content or the `natal` theme need their own profile for that. @ericof [#50](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/50)
+
+
+#### New features:
+
+- Custom Color Groups and Block Themes can be added to and removed from a theme. A custom one is added to every theme on the site, and removing a Color Group switches the Block Themes that used it back to `primary`. The base Color Groups (`primary`, `secondary`, `accent`, `neutral`) and Block Themes (`default`, `alternative`) cannot be removed. The `initial` profile sets up a Christmas (`natal`) theme. @Humanaice 
+- Default Color Groups now ship a white primary, a dark gray secondary (`#343a40`) and a dark blue accent (`#0f4c81`, `#1b4d82` in dark mode), with light text on the dark surfaces, matching the frontend defaults; new Color Groups created without colors use the same values. @Humanaice 
+- Theme colors are now stored as Color Groups and Block Themes, in the JSON registry fields `color_groups` and `block_themes`, replacing the per-color fields such as `primary_color_light` and `font_family_primary`. Existing themes keep their colors, and the upgrade step to profile version 1002 converts them. Profiles that still set the old fields on `ISCVLTThemeDefinition` keep installing, including on the `default` theme, where their colors replace the shipped palette. `font_family_secondary` and the event, file and image colors are still stored and served as before. The Themes control panel serves `ISCVLTThemeSchema`, which has only the new fields, and rejects malformed Color Groups or Block Themes with a `400` instead of deleting the custom ones. Color Group ids use letters, digits and underscores. @Humanaice @ericof 
+
+
+#### Bug fixes:
+
+- Deleting a theme now removes every registry record under its prefix, so leftover records from an older theme definition no longer bring the deleted theme back. @Humanaice 
+- Example content uses the Alternative block theme instead of the old name `brand`. @Humanaice 
+- Saving a theme through `@controlpanels/themes/<theme-id>` no longer deletes the Color Groups and Block Themes left out of the request: `color_groups` and `block_themes` are merged by id, a group sent with only some fields keeps the others, and a group is deleted only when sent as `null`. Deleting a base group or block theme is refused with a 400 and changes nothing. @Humanaice 
+
+
+#### Internal:
+
+- Moved the package to `packages/sc-voltolighttheme`, in the repoplone 2.x layout; the `backend` app installs it from there. @ericof [#50](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/50)
+- Upgraded the development and test environment to Plone 6.2.4. @ericof [#51](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/51)
+
+### @simplesconsultoria/volto-light-theme
+
+#### Feature
+
+- Banner, Highlight, Logos, Slider, Carousel, Table, Accordion, Search, Listing, Teaser, Image, Introduction, Separator, TOC, Video and Event Calendar blocks now follow the block theme, width and border settings, also when used inside Vanilla Volto, `@kitconcept/volto-light-theme` and Aurora (Plate) containers. @Humanaice 
+- Blocks have border controls: editors choose the border color, which sides get a border, and its width. The border is drawn where it fits each block (around the image, the text, the card or the container), and its color defaults to the block theme's accent. Projects can turn the controls off for some blocks with `config.settings.borderExcludedBlocks`; by default only the Separator block has none. @Humanaice 
+- Color Groups can carry a second background layer: a responsive image (desktop/mobile, light/dark) or a CSS pattern preset (dots, grid, diagonal stripes, waves, blueprint, zigzag, radial mesh), with icon controls for size, repeat and position. The layer is inherited by cards in listings, teasers and carousels, and full-width blocks render it edge to edge. @Humanaice 
+- Every block now has a Block Width option (`narrow`, `default`, `layout`, `full`) in its styles, stored as `blockWidth:noprefix`. Legacy width values are normalized, and Image and Main Image blocks aligned left or right take their width from the adjacent block instead of offering the option. @Humanaice 
+- New block theme system based on Color Groups and Block Themes. A Color Group (`primary`, `secondary`, `accent`, `neutral` or custom) defines a font plus background, text, subtext and accent colors for light and dark mode; a Block Theme combines a background (`back`) Color Group with a foreground (`front`) one for cards and other elevated elements. Editors pick it per block with the new `block_theme_widget` (live preview) or build an ad-hoc `custom-<back>-<front>` theme, which propagates to the surrounding `blocks-group-wrapper`. Color Groups and Block Themes are managed in the Themes control panel, custom ones can be added and deleted, and the old `brand` theme is now `alternative` (`brand` keeps working as an alias). Blocks saved with plain VLT's `grey` theme keep their grey band with white cards: `grey` is read as `custom-secondary-primary`, unless the project defines a `grey` theme of its own. Color Group ids use letters, digits and underscores. @Humanaice @ericof 
+- New default palette: a white page, a dark gray secondary (`#343a40`: footer, header bar, gray bands) and a dark blue accent (`#0f4c81`, `#1b4d82` in dark mode) replacing black and orange, with light text on the dark surfaces in both color modes. Every text and accent color meets WCAG AA contrast on its background. Links follow the primary Color Group's accent color, so they stay readable in dark mode. Sites that never set their own colors show the new palette. @Humanaice 
+- The hover reader reads in the site language: English on an English site, Brazilian Portuguese on a Portuguese one, and any other language with a voice the browser has for it. Projects can set the voices to prefer for a language with `config.settings.scvlt.speechVoices`. @Humanaice 
+- The theme, Color Group, Block Theme and border widgets, the block theme and border fields, the Event Metadata block and the Themes control panel swatches are now translatable: their text was hardcoded in Portuguese and now goes through react-intl with English source messages. All of it is translated to Brazilian Portuguese. @Humanaice 
+- Themes control panel: picking a ready-made pattern for a Color Group's second background fills both the light and the dark mode image. The ready-made patterns are now Dots, Grid, Diagonal stripes and Blueprint. @Humanaice 
+
+#### Bugfix
+
+- A Color Group's second background now shows on the site wherever that group is used: on blocks with the Default and Alternative themes, on blocks still saved with the old `grey` theme, and on Highlight cards. @Humanaice 
+- Borders that follow the block theme show again: the top line of the Event Metadata block and the border of the Listing headline button. They read the theme border width as a single value, so the default theme (top border only) dropped them. A Separator whose border width is set on a side other than the top keeps its line. @Humanaice 
+- Card borders set in the Border widget show on every side they are set on, in one color. Without a border color picked, and always on the Alternative block theme, only the top side was drawn (Listing Grid, Teaser, Search and Carousel cards). The Alternative theme now has a border color: the Accent group's accent. @Humanaice 
+- Hero block: with the narrow or default width, the block is centred again on windows narrower than 1480px instead of sticking to the left. @Humanaice 
+- Highlight block: the description panel follows the block theme's front Color Group when it uses the default Grey color, so it turns dark in dark mode. Text in the panel always uses the panel's text color; in dark mode it was white on a light panel. @Humanaice 
+- Import `RenderBlocks` directly from `@plone/volto/components/theme/View/RenderBlocks` in `CustomGrid/View.tsx` (and update `CustomGrid.test.tsx` to mock that module) so standalone bundlers and tests do not pull the full Volto components barrel. @Humanaice 
+- Listing Grid: changing the width of the cards' top border now changes it. A width set per side, or the default theme's top border, used to leave the top border at 3px. @Humanaice 
+- Picking another Block Theme in the sidebar repaints the block right away. Blocks such as Hero and Listing kept their old background while editing and only showed the new one after saving. @Humanaice 
+- Separator blocks saved by `@kitconcept/volto-separator-block` with `styles.shortLine` render as a 165px line again (aligned by `align:noprefix`), instead of a full-width rule. @Humanaice 
+- The Events listing template shows months, times and its "Event" and "View all" labels in the site language instead of always in Portuguese, and shows the time range of single-day events. The Event Metadata block names the visitor's time zone instead of always showing "(BRT)". @ericof 
+- The Themes control panel still deletes the Color Groups and Block Themes you remove in the form, now that the backend keeps the ones a save leaves out. @Humanaice 
+- The `Alternative` block theme label is now translatable, and the borders of themed blocks and tables follow the theme's accent color instead of a fixed blue. @Humanaice 
+- The listing Event Calendar template no longer crashes the block on items without a `start` date: they render as plain cards, and an event with only an end date shows that date. The `EventTemplate` of `@kitconcept/volto-light-theme` is shadowed for this. @Humanaice 
+- The primary Color Group font now also sets `--font-family-primary`, which `body` reads its fonts from, so the theme font reaches body text. @Humanaice 
+- Theme control panel widgets are usable with assistive technology: Color Group and Block Theme cards toggle through a real button with `aria-expanded`, the delete button is no longer nested inside it, every colour picker and hex field has an accessible name, and the background size/repeat/position fields have labels. @Humanaice 
+- Themes control panel: the Color Group previews label each card in that card's own text color, the accent sample picks black or white text by contrast, and the Base and second-layer tags, the active controls and the help text stay readable in dark mode. @Humanaice 
+
+#### Internal
+
+- Moved the package to `packages/volto-light-theme`, in the repoplone 2.x layout; the `frontend` app installs it from there. The package has its own towncrier template, and its change log links to the issues of the repository. @ericof [#50](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/50)
+- Upgraded the development and test environment to Volto 19.8.3. @ericof [#52](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/52)
+- Cleaned up the issues found by react-doctor (score 65 to 92 before the complexity pass): split the theme widgets into smaller components (`CardHeader`, `SwatchDropdown`, `ColorInput`, `LayerSizingControls`, `NewColorGroupForm`, `BlockThemeCard`), replaced 17 `useState` calls with one draft object, guarded numeric input parsing in `BorderWidget`, stopped redefining image components on every render in the Teaser and Slider bodies, keyed lists by id, cloned the search schema without dropping functions, and made the hover reader's timer cleanup explicit. @Humanaice 
+- Moved the unit tests out of `src/` into a `tests/` folder mirroring `src/`, importing the code through the package alias, with a shared `readSource()` helper for SCSS contract tests. Lint and Prettier now check `tests/` as well. @Humanaice 
+- Split the theme widgets into smaller modules (`ColorGroups/`, `BorderWidget/icons.tsx`, `_blockThemeWidget.scss`, `_borderWidget.scss`), centralized theme resolution in `config/blockThemes.ts`, replaced the `Theming.tsx` shadow with a slot registration, and added unit tests for widgets, block width, borders and themed block styles. @Humanaice 
+- The local typecheck no longer reads the gitignored `dist/` build, which made it fail on an old copy of the types. @Humanaice 
+- Update Storybook and design-sync helpers (`dsConfig.ts`, `dsEntry.ts`, `withTheme.tsx`, and `BlocksInventory.stories.tsx`) to populate the Volto and addon registry, export 28 design-system entries, list the 6 owned and 10 extended blocks, and preview `default`, `alternative`, and `custom-*` block themes. @Humanaice 
+- Upgraded the development and test environment to Volto 19.7.0. @ericof
+
+### Project
+
+
+#### Feature
+
+- New block theme system built on Color Groups and Block Themes, with block width and border controls on every block. Themes saved by earlier releases keep their colours, and an upgrade step (profile version 1002) migrates them; the theme widgets are translatable and translated to Brazilian Portuguese. @Humanaice [#41](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/41)
+
+
+#### Internal
+
+- Converted the repository to the repoplone 2.x layout: the packages live in `packages/`, and `backend/` (the `demo` project) and `frontend/` (the Volto app) are the apps that install them and build the container images, from the root of the repository. The sections of `CHANGELOG.md` use the package names, and the packages are published to PyPI and npm with trusted publishing. @ericof [#50](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/50)
+- Upgraded the backend app to Plone 6.2.4. @ericof [#51](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/51)
+- Upgraded the frontend app to Volto 19.8.3. @ericof [#52](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/52)
+- Moved the Dependabot configuration to `.github/dependabot.yml`, where Dependabot reads it, and labeled its pull requests `dependencies`, `github_actions` and `skip changelog`. @ericof 
+- Replaced the Cypress acceptance tests with Playwright, in `frontend/acceptance`, and run them in CI against the acceptance layer of the demo project. @ericof 
+- The local Docker stack tags its images with the version in `version.txt` instead of `latest`, and builds them from the checkout when they are missing; `make stack-build` rebuilds them. @ericof 
+
+
+#### Documentation
+
+- Added `AGENTS.md`, with `CLAUDE.md` as a link to it, with guidance for coding agents on the layout, commands and conventions of the repository, and removed the `.github/instructions` files it replaces. @ericof 
+- Updated the design-system documentation and its Claude Design preview pages for `@kitconcept/volto-light-theme` 8.1.4 and the Color Groups and Block Themes system, and documented the settings projects and block developers use. @Humanaice @ericof
 ## 1.0.0a16 (2026-11-13)
 
 ### sc.voltolighttheme

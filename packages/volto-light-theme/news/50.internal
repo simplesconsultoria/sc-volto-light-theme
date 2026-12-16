@@ -1,1 +1,0 @@
-Moved the package to `packages/volto-light-theme`, in the repoplone 2.x layout; the `frontend` app installs it from there. The package has its own towncrier template, and its change log links to the issues of the repository. @ericof

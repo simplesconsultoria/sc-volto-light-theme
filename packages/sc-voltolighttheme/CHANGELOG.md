@@ -9,6 +9,33 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0b1 (2026-12-16)
+
+
+### Breaking changes:
+
+- Removed the `sc.voltolighttheme:initial` profile and the example content from the package: they belong to the demo site of this repository, now as the `demo:initial` profile of the `backend` app. Projects that applied `sc.voltolighttheme:initial` to create example content or the `natal` theme need their own profile for that. @ericof [#50](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/50)
+
+
+### New features:
+
+- Custom Color Groups and Block Themes can be added to and removed from a theme. A custom one is added to every theme on the site, and removing a Color Group switches the Block Themes that used it back to `primary`. The base Color Groups (`primary`, `secondary`, `accent`, `neutral`) and Block Themes (`default`, `alternative`) cannot be removed. The `initial` profile sets up a Christmas (`natal`) theme. @Humanaice 
+- Default Color Groups now ship a white primary, a dark gray secondary (`#343a40`) and a dark blue accent (`#0f4c81`, `#1b4d82` in dark mode), with light text on the dark surfaces, matching the frontend defaults; new Color Groups created without colors use the same values. @Humanaice 
+- Theme colors are now stored as Color Groups and Block Themes, in the JSON registry fields `color_groups` and `block_themes`, replacing the per-color fields such as `primary_color_light` and `font_family_primary`. Existing themes keep their colors, and the upgrade step to profile version 1002 converts them. Profiles that still set the old fields on `ISCVLTThemeDefinition` keep installing, including on the `default` theme, where their colors replace the shipped palette. `font_family_secondary` and the event, file and image colors are still stored and served as before. The Themes control panel serves `ISCVLTThemeSchema`, which has only the new fields, and rejects malformed Color Groups or Block Themes with a `400` instead of deleting the custom ones. Color Group ids use letters, digits and underscores. @Humanaice @ericof 
+
+
+### Bug fixes:
+
+- Deleting a theme now removes every registry record under its prefix, so leftover records from an older theme definition no longer bring the deleted theme back. @Humanaice 
+- Example content uses the Alternative block theme instead of the old name `brand`. @Humanaice 
+- Saving a theme through `@controlpanels/themes/<theme-id>` no longer deletes the Color Groups and Block Themes left out of the request: `color_groups` and `block_themes` are merged by id, a group sent with only some fields keeps the others, and a group is deleted only when sent as `null`. Deleting a base group or block theme is refused with a 400 and changes nothing. @Humanaice 
+
+
+### Internal:
+
+- Moved the package to `packages/sc-voltolighttheme`, in the repoplone 2.x layout; the `backend` app installs it from there. @ericof [#50](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/50)
+- Upgraded the development and test environment to Plone 6.2.4. @ericof [#51](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/51)
+
 ## 1.0.0a16 (2026-11-13)
 
 No significant changes.

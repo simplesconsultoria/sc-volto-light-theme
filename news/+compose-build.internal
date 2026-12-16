@@ -1,1 +1,0 @@
-The local Docker stack tags its images with the version in `version.txt` instead of `latest`, and builds them from the checkout when they are missing; `make stack-build` rebuilds them. @ericof

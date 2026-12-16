@@ -1,1 +1,0 @@
-Removed the `sc.voltolighttheme:initial` profile and the example content from the package: they belong to the demo site of this repository, now as the `demo:initial` profile of the `backend` app. Projects that applied `sc.voltolighttheme:initial` to create example content or the `natal` theme need their own profile for that. @ericof
