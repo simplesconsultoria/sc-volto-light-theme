@@ -1,4 +1,10 @@
 ---
+# The local stack: the backend, with the site `Plone`, and the Volto frontend.
+#
+# Each service runs the image of this version of the repository,
+# STACK_VERSION (from version.txt; `make` sets it), and builds it from this
+# checkout, from the repository root, when it is not here yet.
+# `make stack-build` rebuilds them all.
 name: sc-volto-light-theme
 
 services:
@@ -29,7 +35,14 @@ services:
       - --api
 
   frontend:
-    image: ghcr.io/simplesconsultoria/sc-volto-light-theme-frontend:latest
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-volto-light-theme}-frontend:${STACK_VERSION:?Set STACK_VERSION to the version in version.txt, or use the stack targets of the Makefile}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        - VOLTO_VERSION=${VOLTO_VERSION:-latest}
+    # Build this checkout's image when it is missing; never pull it
+    pull_policy: never
     platform: linux/amd64
     environment:
       RAZZLE_INTERNAL_API_PATH: http://backend:8080/Plone
@@ -49,7 +62,14 @@ services:
       - traefik.http.routers.rt-frontend.middlewares=gzip
 
   backend:
-    image: ghcr.io/simplesconsultoria/sc-volto-light-theme-backend:latest
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-volto-light-theme}-backend:${STACK_VERSION:?Set STACK_VERSION to the version in version.txt, or use the stack targets of the Makefile}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        - PLONE_VERSION=${PLONE_VERSION:-6.2.4}
+    # Build this checkout's image when it is missing; never pull it
+    pull_policy: never
     platform: linux/amd64
     labels:
       - traefik.enable=true

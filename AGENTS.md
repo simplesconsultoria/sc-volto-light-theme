@@ -53,6 +53,8 @@ Install the browser once with `make -C frontend install-acceptance`. Do not add 
 
 ### Container images
 
+The local stack (`docker-compose.yml`, `make stack-*`) tags its images with the version in `version.txt` and builds them from this checkout when they are missing; `make stack-build` rebuilds them. Run it through the Makefile, which sets `STACK_VERSION`.
+
 Every Dockerfile builds from the **root** of the repository, so it can copy the packages next to its app: `docker build . -f backend/Dockerfile` or `docker build . -f frontend/Dockerfile`. The frontend Dockerfile rewrites the `../packages/` paths of the workspace and the lock file; keep that in step with `frontend/pnpm-workspace.yaml`.
 
 ## Change log

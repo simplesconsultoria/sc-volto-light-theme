@@ -23,6 +23,10 @@ PROJECT_NAME := $(call setting,.name)
 STACK_NAME=${PROJECT_NAME}
 
 export STACK_HOSTNAME := sc-volto-light-theme.localhost
+# The images of the local stack are tagged with the version of the repository
+export STACK_VERSION := $(call setting,.version)
+export STACK_IMAGE_PREFIX := $(call setting,.container_images_prefix)
+COMPOSE := docker compose -f docker-compose.yml
 
 IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
 BACKEND_IMAGE_NAME := $(call component,backend,image_name)
@@ -56,6 +60,7 @@ debug-settings:  ## Debug settings
 	@echo "VOLTO_VERSION: $(VOLTO_VERSION)"
 	@echo "PLONE_VERSION: $(PLONE_VERSION)"
 	@echo "IMAGE_NAME_PREFIX: $(IMAGE_NAME_PREFIX)"
+	@echo "STACK_VERSION: $(STACK_VERSION)"
 	@echo "BACKEND_IMAGE_NAME: $(BACKEND_IMAGE_NAME)"
 	@echo "FRONTEND_IMAGE_NAME: $(FRONTEND_IMAGE_NAME)"
 
@@ -191,28 +196,33 @@ build-images:  ## Build container images
 stack-create-site:  ## Local Stack: Create a new site
 	@echo "Create a new site in the local Docker stack"
 	@echo "(Stack must not be running already.)"
-	@docker compose -f docker-compose.yml run --build backend ./docker-entrypoint.sh create-site
+	@$(COMPOSE) run backend ./docker-entrypoint.sh create-site
+
+.PHONY: stack-build
+stack-build:  ## Local Stack: Build the images from this checkout
+	@echo "Build the images of the local Docker stack"
+	@$(COMPOSE) build
 
 .PHONY: stack-start
-stack-start:  ## Local Stack: Start Services
+stack-start:  ## Local Stack: Start Services, building the images if they are missing
 	@echo "Start local Docker stack"
-	@docker compose -f docker-compose.yml up -d --build
+	@$(COMPOSE) up -d
 	@echo "Now visit: http://$(PROJECT_NAME).localhost"
 
 .PHONY: stack-status
 stack-status:  ## Local Stack: Check Status
 	@echo "Check the status of the local Docker stack"
-	@docker compose -f docker-compose.yml ps
+	@$(COMPOSE) ps
 
 .PHONY: stack-stop
 stack-stop:  ##  Local Stack: Stop Services
 	@echo "Stop local Docker stack"
-	@docker compose -f docker-compose.yml stop
+	@$(COMPOSE) stop
 
 .PHONY: stack-rm
 stack-rm:  ## Local Stack: Remove Services and Volumes
 	@echo "Remove local Docker stack"
-	@docker compose -f docker-compose.yml down
+	@$(COMPOSE) down
 	@echo "Remove local volume data"
 	@docker volume rm $(PROJECT_NAME)_vol-site-data
 

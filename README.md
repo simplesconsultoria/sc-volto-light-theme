@@ -74,6 +74,9 @@ make stack-start
 
 And... you're all set! Your Plone site is up and running locally! 🚀
 
+The images are tagged with the version in `version.txt`, and built from this checkout when they are missing.
+After changing the code, rebuild them with `make stack-build`.
+
 ## Upgrading 🔄
 
 ### From 1.0.0a16 or earlier to 1.0.0a17 (new theme system)
