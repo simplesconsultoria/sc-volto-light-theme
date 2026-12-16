@@ -49,4 +49,3 @@ class TestRegistryThemeSettings:
         oper = "eq"
         record = f"sc.voltolighttheme.theme.{theme}.{key}"
         registry_checker(record, oper, expected)
-
