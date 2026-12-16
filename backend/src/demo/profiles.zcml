@@ -1,0 +1,25 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="demo"
+    >
+
+  <genericsetup:registerProfile
+      name="default"
+      title="Simples Consultoria VLT Demo: Install"
+      description="Install sc.voltolighttheme in the demo site."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/default"
+      />
+
+  <genericsetup:registerProfile
+      name="initial"
+      title="Simples Consultoria VLT Demo: Example content"
+      description="Create the example content and the Natal theme of the demo site."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/initial"
+      pre_handler=".setuphandlers.initial.create_example_content"
+      post_handler=".setuphandlers.initial.setup_initial_theme"
+      />
+
+</configure>

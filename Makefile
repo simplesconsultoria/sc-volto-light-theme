@@ -11,18 +11,26 @@ MAKEFLAGS+=--no-builtin-rules
 CURRENT_DIR:=$(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
 GIT_FOLDER=$(CURRENT_DIR)/.git
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
+# Settings of the repository, from repository.toml
+REPOPLONE ?= uvx --prerelease=allow repoplone
+REPOSITORY_SETTINGS := $(shell $(REPOPLONE) settings dump)
+# $(call setting,<jq filter>): one value of the settings
+setting = $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '$(1)')
+# $(call component,<component name>,<key>): one value of a component
+component = $(call setting,.components[] | select(.name == "$(1)") | .$(2))
 
-PROJECT_NAME=$(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.name')
+PROJECT_NAME := $(call setting,.name)
 STACK_NAME=${PROJECT_NAME}
 
 export STACK_HOSTNAME := sc-volto-light-theme.localhost
 
-IMAGE_NAME_PREFIX := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.container_images_prefix')
+IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
+BACKEND_IMAGE_NAME := $(call component,backend,image_name)
+FRONTEND_IMAGE_NAME := $(call component,frontend,image_name)
 
 # Environment variables to be exported
-export VOLTO_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.frontend.volto_version')
-export PLONE_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.base_package_version')
+export VOLTO_VERSION := $(call component,frontend,volto_version)
+export PLONE_VERSION := $(call component,backend,base_package_version)
 
 # We like colors
 # From: https://coderwall.com/p/izxssa/colored-makefile-for-golang-projects
@@ -48,6 +56,8 @@ debug-settings:  ## Debug settings
 	@echo "VOLTO_VERSION: $(VOLTO_VERSION)"
 	@echo "PLONE_VERSION: $(PLONE_VERSION)"
 	@echo "IMAGE_NAME_PREFIX: $(IMAGE_NAME_PREFIX)"
+	@echo "BACKEND_IMAGE_NAME: $(BACKEND_IMAGE_NAME)"
+	@echo "FRONTEND_IMAGE_NAME: $(FRONTEND_IMAGE_NAME)"
 
 ###########################################
 # Frontend
@@ -86,7 +96,7 @@ backend-create-site: ## Create a Plone site with default content
 	$(MAKE) -C "./backend/" create-site
 
 .PHONY: backend-update-example-content
-backend-update-example-content: ## Export example content inside package
+backend-update-example-content: ## Export the example content into the demo project
 	$(MAKE) -C "./backend/" update-example-content
 
 .PHONY: backend-start
@@ -123,7 +133,7 @@ format:  ## Format codebase
 	$(MAKE) -C "./frontend/" format
 
 .PHONY: lint
-lint:  ## Format codebase
+lint:  ## Lint codebase
 	@echo "Lint the codebase"
 	$(MAKE) -C "./backend/" lint
 	$(MAKE) -C "./frontend/" lint
@@ -145,6 +155,17 @@ i18n:  ## Update locales
 ###########################################
 .PHONY: test
 test:  backend-test frontend-test ## Test codebase
+
+###########################################
+# Storybook
+###########################################
+.PHONY: storybook-start
+storybook-start:  ## Start Storybook
+	$(MAKE) -C "./frontend/" storybook-start
+
+.PHONY: storybook-build
+storybook-build:  ## Build Storybook
+	$(MAKE) -C "./frontend/" storybook-build
 
 ###########################################
 # Design previews
@@ -199,30 +220,30 @@ stack-rm:  ## Local Stack: Remove Services and Volumes
 # Acceptance
 ###########################################
 .PHONY: acceptance-backend-start
-acceptance-backend-start:
+acceptance-backend-start: ## Start the acceptance backend on port 55001
 	@echo "Start acceptance backend"
 	$(MAKE) -C "./backend/" acceptance-backend-start
 
 .PHONY: acceptance-frontend-dev-start
-acceptance-frontend-dev-start:
+acceptance-frontend-dev-start: ## Start the frontend for acceptance tests
 	@echo "Start acceptance frontend"
 	$(MAKE) -C "./frontend/" acceptance-frontend-dev-start
 
 .PHONY: acceptance-test
-acceptance-test:
+acceptance-test: ## Start the acceptance tests (Playwright) in interactive mode
 	@echo "Start acceptance tests in interactive mode"
 	$(MAKE) -C "./frontend/" acceptance-test
 
-# Build Docker images
+# Build Docker images, from the repository root, with packages/ in context
 .PHONY: acceptance-frontend-image-build
 acceptance-frontend-image-build:
 	@echo "Build acceptance frontend image"
-	@docker build frontend -t $(IMAGE_NAME_PREFIX)-frontend:acceptance -f frontend/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+	@docker build . -t $(FRONTEND_IMAGE_NAME):acceptance -f frontend/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
 
 .PHONY: acceptance-backend-image-build
 acceptance-backend-image-build:
 	@echo "Build acceptance backend image"
-	@docker build backend -t $(IMAGE_NAME_PREFIX)-backend:acceptance -f backend/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
+	@docker build . -t $(BACKEND_IMAGE_NAME):acceptance -f backend/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
 
 .PHONY: acceptance-images-build
 acceptance-images-build: ## Build Acceptance frontend/backend images
@@ -232,12 +253,12 @@ acceptance-images-build: ## Build Acceptance frontend/backend images
 .PHONY: acceptance-frontend-container-start
 acceptance-frontend-container-start:
 	@echo "Start acceptance frontend"
-	@docker run --rm -p 3000:3000 --name $(IMAGE_NAME_PREFIX)-frontend-acceptance --link $(IMAGE_NAME_PREFIX)-backend-acceptance:backend -e RAZZLE_API_PATH=http://localhost:55001/plone -e RAZZLE_INTERNAL_API_PATH=http://backend:55001/plone -d $(IMAGE_NAME_PREFIX)-frontend:acceptance
+	@docker run --rm -p 3000:3000 --name $(PROJECT_NAME)-frontend-acceptance --link $(PROJECT_NAME)-backend-acceptance:backend -e RAZZLE_DEV_PROXY_API_PATH=http://backend:55001/plone -d $(FRONTEND_IMAGE_NAME):acceptance
 
 .PHONY: acceptance-backend-container-start
 acceptance-backend-container-start:
 	@echo "Start acceptance backend"
-	@docker run --rm -p 55001:55001 --name $(IMAGE_NAME_PREFIX)-backend-acceptance -d $(IMAGE_NAME_PREFIX)-backend:acceptance
+	@docker run --rm -p 55001:55001 --name $(PROJECT_NAME)-backend-acceptance -d $(BACKEND_IMAGE_NAME):acceptance
 
 .PHONY: acceptance-containers-start
 acceptance-containers-start: ## Start Acceptance containers
@@ -247,8 +268,8 @@ acceptance-containers-start: ## Start Acceptance containers
 .PHONY: acceptance-containers-stop
 acceptance-containers-stop: ## Stop Acceptance containers
 	@echo "Stop acceptance containers"
-	@docker stop $(IMAGE_NAME_PREFIX)-frontend-acceptance
-	@docker stop $(IMAGE_NAME_PREFIX)-backend-acceptance
+	@docker stop $(PROJECT_NAME)-frontend-acceptance
+	@docker stop $(PROJECT_NAME)-backend-acceptance
 
 .PHONY: ci-acceptance-test
 ci-acceptance-test:

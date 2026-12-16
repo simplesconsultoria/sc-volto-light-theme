@@ -13,7 +13,7 @@
 set -euo pipefail
 
 R="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PKG_REAL="$R/frontend/packages/volto-light-theme"
+PKG_REAL="$R/packages/volto-light-theme"
 OUT="$PKG_REAL/dist/theme.css"
 SASS="$R/frontend/core/packages/volto/node_modules/.bin/sass"
 VOLTO="$R/frontend/core/packages/volto"

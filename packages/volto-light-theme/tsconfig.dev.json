@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@plone/volto/*": ["../../frontend/core/packages/volto/src/*"],
+      "@plone/volto-slate/*": ["../../frontend/core/packages/volto/node_modules/@plone/volto-slate/src/*"],
+      "@storybook/react": ["../../frontend/core/packages/volto/node_modules/@storybook/react"],
+      "github-slugger": ["../../frontend/core/packages/volto/node_modules/github-slugger"],
+      "react-popper": ["../../frontend/core/packages/volto/node_modules/react-popper"],
+      "react-toastify": ["../../frontend/core/packages/volto/node_modules/react-toastify"],
+      "semantic-ui-react": ["../../frontend/core/packages/volto/node_modules/semantic-ui-react"],
+      "@kitconcept/volto-light-theme/*": [
+        "./node_modules/@kitconcept/volto-light-theme/src/*"
+      ],
+      "@simplesconsultoria/showcase/*": ["../showcase/src/*"],
+      "@simplesconsultoria/volto-light-theme/*": ["./src/*"]
+    }
+  }
+}

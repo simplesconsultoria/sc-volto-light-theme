@@ -7,7 +7,8 @@
  * does not cover `.ts`/`.tsx` sources, so errors in those packages show up too.
  * We cannot fix them here, and TypeScript has no option to exclude a file that
  * is reached by import. This script runs `tsc`, prints every error, and counts
- * only the ones in files under `packages/` (outside any `node_modules`).
+ * only the ones in files under `packages/`, at the root of the repository
+ * (outside any `node_modules`).
  *
  * It also fails when `tsc` exits non-zero without printing an error it can
  * parse (a broken config, a crash), so a silent failure never reads as green.
@@ -22,7 +23,7 @@ const FRONTEND = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
 );
-const PACKAGES = path.join(FRONTEND, 'packages');
+const PACKAGES = path.join(FRONTEND, '..', 'packages');
 const DEFAULT_PACKAGES = ['volto-light-theme', 'showcase'];
 const ERROR_LINE = /^(.+?)\(\d+,\d+\): error TS\d+:/;
 
@@ -36,12 +37,19 @@ function isOwn(file) {
   );
 }
 
-/** Run `tsc` for one package and classify its errors. */
+/**
+ * Run `tsc` for one package and classify its errors.
+ *
+ * The packages live outside the frontend workspace, so `pnpm exec` in their
+ * folder finds no workspace and tries to install them on their own. Run the
+ * `tsc` the workspace installed in the package instead.
+ */
 function check(pkg) {
   const cwd = path.join(PACKAGES, pkg);
+  const tsc = path.join(cwd, 'node_modules', '.bin', 'tsc');
   const result = spawnSync(
-    'pnpm',
-    ['exec', 'tsc', '--noEmit', '--pretty', 'false', '-p', 'tsconfig.dev.json'],
+    tsc,
+    ['--noEmit', '--pretty', 'false', '-p', 'tsconfig.dev.json'],
     { cwd, encoding: 'utf8' },
   );
   const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;

@@ -1,8 +1,8 @@
 from AccessControl.SecurityManagement import newSecurityManager
+from demo.interfaces import IBrowserLayer
 from Products.CMFPlone.factory import _DEFAULT_PROFILE
 from Products.CMFPlone.factory import addPloneSite
 from Products.GenericSetup.tool import SetupTool
-from sc.voltolighttheme.interfaces import IBrowserLayer
 from Testing.makerequest import makerequest
 from zope.interface import directlyProvidedBy
 from zope.interface import directlyProvides
@@ -63,10 +63,10 @@ if site_id not in app.objectIds():
     transaction.commit()
 
     portal_setup: SetupTool = site.portal_setup
-    portal_setup.runAllImportStepsFromProfile("profile-sc.voltolighttheme:default")
+    portal_setup.runAllImportStepsFromProfile("profile-demo:default")
     transaction.commit()
 
     if EXAMPLE_CONTENT:
-        portal_setup.runAllImportStepsFromProfile("profile-sc.voltolighttheme:initial")
+        portal_setup.runAllImportStepsFromProfile("profile-demo:initial")
         transaction.commit()
     app._p_jar.sync()

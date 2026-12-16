@@ -85,11 +85,11 @@ The `blockWidth` widget offers four distinct options (`narrow`, `default`, `layo
 
 ### 4.1 `--header-foreground-color` is read in `_root.scss` without a schema field
 
-`_root.scss:137-140` resolves `--header-foreground: var(--header-foreground-color, var(--primary-foreground-color))` (comment still citing `header_foreground_color`), but `ISCVLTThemeSchema` (`backend/src/sc/voltolighttheme/interfaces.py`) exposes no `header_foreground_color` field, and `themeStyles.ts:494-496` forces `--header-foreground: var(--primary-foreground-color)` whenever `color_groups` is present.
+`_root.scss:137-140` resolves `--header-foreground: var(--header-foreground-color, var(--primary-foreground-color))` (comment still citing `header_foreground_color`), but `ISCVLTThemeSchema` (`packages/sc-voltolighttheme/src/sc/voltolighttheme/interfaces.py`) exposes no `header_foreground_color` field, and `themeStyles.ts:494-496` forces `--header-foreground: var(--primary-foreground-color)` whenever `color_groups` is present.
 
 ### 4.2 `LEGACY_PASSTHROUGH_FIELDS` cannot be edited in the Themes panel
 
-`backend/src/sc/voltolighttheme/utils/legacy_themes.py:43-51` keeps 7 passthrough fields (`font_family_secondary`, `event_color_{light,dark}`, `file_color_{light,dark}`, `image_color_{light,dark}`) active so `_root.scss` / `_globals.scss` still read their CSS variables — yet `LEGACY_THEME_FIELDS` in `src/helpers/themesControlpanel.ts:59-100` strips all 7 from control panel add/edit forms, leaving no UI to configure secondary fonts or content-type colors per site theme.
+`packages/sc-voltolighttheme/src/sc/voltolighttheme/utils/legacy_themes.py:43-51` keeps 7 passthrough fields (`font_family_secondary`, `event_color_{light,dark}`, `file_color_{light,dark}`, `image_color_{light,dark}`) active so `_root.scss` / `_globals.scss` still read their CSS variables — yet `LEGACY_THEME_FIELDS` in `src/helpers/themesControlpanel.ts:59-100` strips all 7 from control panel add/edit forms, leaving no UI to configure secondary fonts or content-type colors per site theme.
 
 ### 4.3 Accordion-only legacy aliases & schema message location
 

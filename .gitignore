@@ -3,6 +3,8 @@ node_modules
 /core
 /public
 *.mo
+# The Python virtual environment of the backend and the add-on
+/.venv/
 
 # design-sync (Claude Design)
 # Ignore the working state; keep the durable inputs a re-sync needs. Everything
@@ -22,5 +24,5 @@ node_modules
 # Staged converter scripts, generated bundle, and build products of the sync.
 .ds-sync/
 ds-bundle/
-frontend/packages/volto-light-theme/dist/
-frontend/packages/volto-light-theme/index.d.ts
+packages/volto-light-theme/dist/
+packages/volto-light-theme/index.d.ts

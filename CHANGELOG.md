@@ -9,14 +9,11 @@
 <!-- towncrier release notes start -->
 ## 1.0.0a16 (2026-11-13)
 
-### Backend
+### sc.voltolighttheme
 
 No significant changes.
 
-
-
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Bugfix
 
@@ -30,33 +27,27 @@ No significant changes.
 - Replaced the exact `@kitconcept/volto-button-block` pin with `^5.1.0` and raised `@kitconcept/volto-heading-block` to `^2.6.0`, so projects get new releases of both blocks without a theme release. @ericof [#42](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/42)
 
 
-
 ### Project
-
 
 #### Internal
 
 - Added a frontend Typecheck job to CI; Storybook and the image build now wait for it. @ericof [#17](https://github.com/simplesconsultoria/sc-volto-light-theme/pull/17)
 
 
-
 ## 1.0.0a15 (2026-11-11)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### Internal:
 
 - Upgraded `kitconcept.voltolighttheme` to 8.1.4. @ericof [#39](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/39)
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Internal
 
 - Upgraded `@kitconcept/volto-light-theme` to 8.1.4. @ericof [#39](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/39)
-
 
 
 ### Project
@@ -65,19 +56,16 @@ No significant changes.
 
 
 
-
 ## 1.0.0a14 (2026-10-30)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### Internal:
 
 - Upgraded `kitconcept.voltolighttheme` to 8.1.2. @ericof [#37](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/37)
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Bugfix
 
@@ -88,26 +76,22 @@ No significant changes.
 - Upgraded `@kitconcept/volto-light-theme` to 8.1.2, `@eeacms/volto-accordion-block` to 13.1.1, `@plone-collective/volto-image-editor` to 1.2.0, `@kitconcept/volto-social-blocks` to 1.1.0, and the other `@kitconcept` block add-ons to their latest releases, moving seven of them from alpha to final versions. The Event Calendar block stays available, but upstream no longer offers it as a Listing block variation. @ericof [#37](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/37)
 
 
-
 ### Project
 
 No significant changes.
 
 
 
-
 ## 1.0.0a13 (2026-10-30)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### Internal:
 
 - Upgraded `plonegovbr.socialmedia` to 3.1.0. @ericof [#35](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/35)
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Feature
 
@@ -118,194 +102,165 @@ No significant changes.
 - Upgraded `@plonegovbr/volto-social-media` to 3.1.0. @ericof [#35](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/35)
 
 
-
 ### Project
-
 
 #### Internal
 
 - Upgraded Volto to 19.6.1, and pinned webpack to the version in the Volto catalog so the Storybook build keeps working after lockfile updates. @ericof [#33](https://github.com/simplesconsultoria/sc-volto-light-theme/pull/33)
 
 
-
 ## 1.0.0a12 (2026-10-21)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### Bug fixes:
 
 - Added the missing Brazilian Portuguese translations for the theme, header and footer settings, the profiles and the theme registry, and made the Natal theme description an English message. @ericof [#31](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/31)
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Bugfix
 
 - Translated the Custom Grid, Hero Block and Event Metadata messages into Brazilian Portuguese, and translated "Hero Block" as "Bloco Hero". @ericof [#31](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/31)
 
 
-
 ### Project
-
 
 #### Internal
 
 - CI now fails when the backend or frontend translation catalogs are out of sync with the source. @ericof [#31](https://github.com/simplesconsultoria/sc-volto-light-theme/pull/31)
 
 
-
 ## 1.0.0a11 (2026-10-02)
 
-### Backend
+### sc.voltolighttheme
 
 No significant changes.
 
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Bugfix
 
-- Remove casestudy styles from our frontend. @ericof 
-
+- Remove casestudy styles from our frontend. @ericof
 
 
 ### Project
 
 No significant changes.
-
 
 
 
 ## 1.0.0a10 (2026-09-30)
 
-### Backend
+### sc.voltolighttheme
 
 No significant changes.
 
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Internal
 
-- Fixed minor css mistakes from footer, listing, heroblock and others, plus fixed accordion not letting you chosemore listing variations.@humanaice 
-
+- Fixed minor css mistakes from footer, listing, heroblock and others, plus fixed accordion not letting you chosemore listing variations.@humanaice
 
 
 ### Project
 
 No significant changes.
-
 
 
 
 ## 1.0.0a9 (2026-09-30)
 
-### Backend
+### sc.voltolighttheme
 
 No significant changes.
 
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Internal
 
-- Expand Storybook library with comprehensive stories for Navigation (HeaderBar, SCNavigation), DocumentByLine, AccessibilityControls, and multiple block layouts (Carousel, Grid, Teaser). @humanaice 
-- Implement and fix unit tests for components such as MainImageBlock, Separator, and blockThemes configurations to ensure robust rendering and correct behavior. @humanaice 
-- Refactor core UI components and block templates, standardizing SCSS variables and classes, resolving ESLint warnings, and enhancing overall visual consistency. @humanaice 
-
+- Expand Storybook library with comprehensive stories for Navigation (HeaderBar, SCNavigation), DocumentByLine, AccessibilityControls, and multiple block layouts (Carousel, Grid, Teaser). @humanaice
+- Implement and fix unit tests for components such as MainImageBlock, Separator, and blockThemes configurations to ensure robust rendering and correct behavior. @humanaice
+- Refactor core UI components and block templates, standardizing SCSS variables and classes, resolving ESLint warnings, and enhancing overall visual consistency. @humanaice
 
 
 ### Project
 
-
 #### Internal
 
-- Update Design System documentation and project Inventory, including new guidelines for components, blocks layouts, and SCSS structural patterns. @humanaice 
-
+- Update Design System documentation and project Inventory, including new guidelines for components, blocks layouts, and SCSS structural patterns. @humanaice
 
 
 ## 1.0.0a8 (2026-09-25)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### Internal:
 
-- Added `footer_colophon_right_text` field to the `IFooterSettings` behavior. @humanaice 
+- Added `footer_colophon_right_text` field to the `IFooterSettings` behavior. @humanaice
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Feature
 
-- Added a new Custom Grid block to replace standard grid layouts, featuring theme selections per column. @humanaice 
-- Enhanced the Colophon footer slot with two configurable text areas (left and right). Also automatically centers content if only one side is filled. @humanaice 
-- Updated the Events Template listing to dynamically fetch and display the location of the event. @humanaice 
+- Added a new Custom Grid block to replace standard grid layouts, featuring theme selections per column. @humanaice
+- Enhanced the Colophon footer slot with two configurable text areas (left and right). Also automatically centers content if only one side is filled. @humanaice
+- Updated the Events Template listing to dynamically fetch and display the location of the event. @humanaice
 
 #### Internal
 
-- Removed unused `uuid` dependency (replaced by `crypto.randomUUID()`), stabilized test suites fixing Semantic UI and Vitest alias issues, added new Storybooks, and synced with `.design-sync` for Cloudesign integration. @humanaice 
-
+- Removed unused `uuid` dependency (replaced by `crypto.randomUUID()`), stabilized test suites fixing Semantic UI and Vitest alias issues, added new Storybooks, and synced with `.design-sync` for Cloudesign integration. @humanaice
 
 
 ### Project
 
-
 #### Internal
 
-- Added `EventMetadata`, `EventsTemplate`, `Colophon`, and `SimpleColorPickerWidget` components to `.design-sync/config.json`. @humanaice 
-
+- Added `EventMetadata`, `EventsTemplate`, `Colophon`, and `SimpleColorPickerWidget` components to `.design-sync/config.json`. @humanaice
 
 
 ## 1.0.0a7 (2026-09-23)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### Internal:
 
 - Upgraded `plonegovbr.socialmedia` to 3.0.0 and relaxed the `kitconcept.voltolighttheme` and `plonegovbr.socialmedia` pins to minimum versions (`>=8.0.0` and `>=3.0.0`), so downstream projects can install newer releases without conflicts. @ericof [#25](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/25)
-- Atualização do vlt para 8.0.0. @humanaice. 
+- Atualização do vlt para 8.0.0. @humanaice.
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Internal
 
 - Upgraded `@plonegovbr/volto-social-media` to 3.0.0. @ericof [#25](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/25)
-- Atualização do vlt para 8.0.0. @humanaice. 
-
+- Atualização do vlt para 8.0.0. @humanaice.
 
 
 ### Project
 
 No significant changes.
-
 
 
 
 ## 1.0.0a6 (2026-09-04)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### New features:
 
-- Added `event_color`, `file_color` and `image_color` (with `_light` and `_dark` variants) to the `ISCVLTThemeDefinition` schema and updated `default` and `initial` registry profiles, allowing site themes to control content-type colors directly from the themes control panel. @humanaice 
+- Added `event_color`, `file_color` and `image_color` (with `_light` and `_dark` variants) to the `ISCVLTThemeDefinition` schema and updated `default` and `initial` registry profiles, allowing site themes to control content-type colors directly from the themes control panel. @humanaice
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Feature
 
@@ -343,9 +298,7 @@ No significant changes.
 - Split the stories by ownership: a story for a component this package ships stays beside the component, and a story for a component from a dependency moved to `src/storybook/` next to the decorator and the shared fixtures. The blocks inventory and gallery, Volto's `DefaultView`, core's `gridBlock` and the separator block were filed under `components/` as though the add-on owned them. @ericof [#22](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/22)
 
 
-
 ### Project
-
 
 #### Documentation
 
@@ -357,31 +310,26 @@ No significant changes.
 - Added a machine-extracted design system reference under `docs/design-system/`: an inventory of every block, listing variation, theme mapping and custom property with its resolved light and dark value; a gap analysis carrying a full WCAG contrast audit of the shipped palette; and self-contained preview pages for the colour system, the block themes and the type scale, marked up for import into Claude Design. @ericof [#22](https://github.com/simplesconsultoria/sc-volto-light-theme/pull/22)
 
 
-
 ## 1.0.0a5 (2026-08-24)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### New features:
 
 - Added named themes: managers define them in a new Themes control panel and editors select one per site or section through the `sc.voltolighttheme.themeselector` behavior. Themes are stored in the registry as `ISCVLTThemeDefinition` records, exposed through the `sc.voltolighttheme.themes` vocabulary, and their settings are resolved when the field is serialized, so the closest theme up the acquisition chain applies. Also replaced the `kitconcept.voltolighttheme` header and footer behaviors with our own. @ericof [#20](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/20)
-- Added an `intranet` extension profile that enables the `sc.voltolighttheme.intranetheader` behavior on the site root in place of `sc.voltolighttheme.siteheader`. The profile is hidden from the add-ons control panel, so it is applied by a distribution rather than installed by hand. @ericof 
-
+- Added an `intranet` extension profile that enables the `sc.voltolighttheme.intranetheader` behavior on the site root in place of `sc.voltolighttheme.siteheader`. The profile is hidden from the add-ons control panel, so it is applied by a distribution rather than installed by hand. @ericof
 
 #### Internal:
 
 - Bumped the default profile to version 1001 and added the matching upgrade step, which reimports the registry, the Plone Site FTI and the control panel configuration, and uninstalls `kitconcept.voltolighttheme`. The dependency on `profile-kitconcept.voltolighttheme:default` was dropped, and its header, theme and footer behaviors are now unregistered through `z3c.unconfigure` when the package is present. @ericof [#20](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/20)
-- Moved the `natal` example theme out of the default profile and into the `initial` example-content profile, so a plain installation ships only the `default` theme. @ericof 
-
+- Moved the `natal` example theme out of the default profile and into the `initial` example-content profile, so a plain installation ships only the `default` theme. @ericof
 
 #### Tests
 
-- Consolidated the test fixtures into a single `tests/conftest.py`: `dummy_type_schema` and `create_dummy_content` were duplicated verbatim in `tests/behaviors/conftest.py`, which also held the only definition of the `role_request` they depend on. `portal_factory` gained a `container` flag so a type can hold pages, and `themed_portal` builds on it instead of declaring its own FTI. @ericof 
+- Consolidated the test fixtures into a single `tests/conftest.py`: `dummy_type_schema` and `create_dummy_content` were duplicated verbatim in `tests/behaviors/conftest.py`, which also held the only definition of the `role_request` they depend on. `portal_factory` gained a `container` flag so a type can hold pages, and `themed_portal` builds on it instead of declaring its own FTI. @ericof
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Feature
 
@@ -389,63 +337,55 @@ No significant changes.
 
 #### Bugfix
 
-- Fixed the header and footer briefly losing their inherited settings when leaving an edit form. Volto resets `content.data` before re-fetching, which blanked every value read from the inherit expander; those values now live in their own store slice that survives the reset. @ericof 
-- Fixed the themes control panel showing a blank page to a user without the permission to manage themes. The panel now renders `Unauthorized` when the API refuses the fetch, which is the only check that tells an editor apart from a manager — a token is present for both. @ericof 
+- Fixed the header and footer briefly losing their inherited settings when leaving an edit form. Volto resets `content.data` before re-fetching, which blanked every value read from the inherit expander; those values now live in their own store slice that survives the reset. @ericof
+- Fixed the themes control panel showing a blank page to a user without the permission to manage themes. The panel now renders `Unauthorized` when the API refuses the fetch, which is the only check that tells an editor apart from a manager — a token is present for both. @ericof
 
 #### Internal
 
-- Split the themes control panel into `ThemesUI`, `ThemesList`, `ThemeForm`, `ThemesToolbarActions` and `ThemeSwatches`, with a Storybook story for each, so the panel's four states can be seen without a running site. @ericof 
-
+- Split the themes control panel into `ThemesUI`, `ThemesList`, `ThemeForm`, `ThemesToolbarActions` and `ThemeSwatches`, with a Storybook story for each, so the panel's four states can be seen without a running site. @ericof
 
 
 ### Project
 
-
 #### Internal
 
-- Deploy Storybook from the main workflow, and take the Node version from the workflow inputs rather than a job output that is not in scope there. @ericof 
-
+- Deploy Storybook from the main workflow, and take the Node version from the workflow inputs rather than a job output that is not in scope there. @ericof
 
 
 ## 1.0.0a4 (2026-08-05)
 
-### Backend
+### sc.voltolighttheme
 
 No significant changes.
 
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Breaking
 
 - Removed the `@kitconcept/volto-dsgvo-banner` add-on, so the theme no longer ships the DSGVO cookie banner or its Matomo and Google Analytics tracker dependencies. Projects that need it should add the add-on to their own configuration. @ericof [#18](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/18)
 
 
-
 ### Project
 
 No significant changes.
-
 
 
 
 ## 1.0.0a3 (2026-08-03)
 
-### Backend
+### sc.voltolighttheme
 
 No significant changes.
 
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Bugfix
 
-- Fixed subitem and it's styling + Hero block button styling. @humanaice 
-
+- Fixed subitem and it's styling + Hero block button styling. @humanaice
 
 
 ### Project
@@ -454,70 +394,64 @@ No significant changes.
 
 
 
-
 ## 1.0.0a2 (2026-07-31)
 
-### Backend
+### sc.voltolighttheme
 
 No significant changes.
 
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Bugfix
 
 - Fix `tsconfig.json` to avoid shipping dev-only `paths` to the published npm tarball, which broke alias resolution in consuming projects. @humanaice [#14](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/14)
 
 
-
 ### Project
 
 No significant changes.
 
 
 
-
 ## 1.0.0a1 (2026-07-30)
 
-### Backend
-
+### sc.voltolighttheme
 
 #### New features:
 
 - Added example content showcasing the new blocks and elements, and included Link in the navigation displayed types. @ericof [#4](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/4)
 - Added a backend container image that ships with a Plone site and the example content already created, so the demo stack starts with a populated site. @ericof [#7](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/7)
-- Added a footer behavior with a brand slogan and a brand message, and enabled the kitconcept footer behavior so a site can set its own footer logo. Both are editable per site and subsite, and the example content now fills them in. @ericof 
+- Added a footer behavior with a brand slogan and a brand message, and enabled the kitconcept footer behavior so a site can set its own footer logo. Both are editable per site and subsite, and the example content now fills them in. @ericof
 
 
-
-### Frontend
+### @simplesconsultoria/volto-light-theme
 
 #### Feature
 
 - Added an offset setting to listing blocks, letting a listing skip the first N items of its query and paginate over the remainder. @ericof [#2](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/2)
 - Added a component registry lookup for structural components, so a project can choose which header, navigation, mobile navigation and footer to render through the vlt settings instead of customizing the components. Unknown names fall back to the upstream light theme component. @ericof [#8](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/8)
 - Moved the accessibility bar out of the header component and into the headerTop slot, so a project can replace or remove it without customizing the header. @ericof [#9](https://github.com/simplesconsultoria/sc-volto-light-theme/issue/9)
-- Added Storybook coverage for `DocumentByLine` with publication, modification, and author states. @humanaice 
-- Added Storybook coverage for the accessibility controls, including `ThemeToggle`, `FontSizeControls` and `HoverReaderControls`. @humanaice 
-- Added `TeaserTemplate` and refactored existing Carousel and MediaCarousel listing block templates. 
-- Added a showcase add-on that lists the components registered for each slot and lets a visitor switch between them from a floating panel. It lives in its own package and only loads when RAZZLE_VLT_SHOWCASE is set on the server, so it stays out of client sites. @ericof 
-- Added and updated multiple blocks including DocumentByLine, HeroBlock, Listing (with Grid and Carousel templates), MainImageBlock, and QuoteBlock. @humanaice 
-- Added custom hooks (`useAutoCollapse`, `useNavCollapse`, `useTheme`) and preferences utilities for UI behaviors. 
-- Added new PostFooter component with its corresponding styles. @humanaice 
-- Added new content type colors configuration, alongside various SCSS style improvements for blocks and components. @humanaice 
-- Changed the post footer to show the brand slogan, brand message and footer logo configured on the site, replacing the placeholder text it shipped with. @ericof 
-- Enhanced Navigation and Header components with updates to MenuItem, SubMenu, MobileTools, and FontSizeControls. @matheus 
-- Implemented Accessibility Controls in Header, featuring ThemeToggle, FontSizeControls, HoverReaderControls, and text-to-speech support. @humanaice 
-- Improved HeroBlock component including updates to schema, data handling, view, and added image information tests. @matheus 
-- Introduced `DropdownMenu` component and its SCSS styles for general dropdown use cases in the theme. 
-- Overhauled Navigation system with support for SubMenu, MenuItem sections, and mobile accessibility dropdowns. @humanaice 
-- Refactored `HeaderBar` UI, including Accessibility Controls and Theme Toggle components, applying `react-doctor` optimizations. 
-- Reorganized the header accessibility features into a dedicated header bar. The accessibility controls, language selector, theme toggle and user tools now render in a configurable `HeaderBar` (with a mobile dropdown), each toggled through `settings.scvlt.headerBar`, replacing the previous `headerTop` accessibility bar slot. @ericof 
-- Updated Listing blocks with improvements in GridTemplate, CarouselTemplate, MediaCarouselTemplate, and added querystring results integration. @matheus 
-- Updated SCNavigation, Header, and related components to improve layout and responsiveness. 
-- Upgraded Volto to 19.1.6 and `@kitconcept/volto-light-theme` to 8.0.0-alpha.31, adopting the upstream component registry (`getVLTComponent`) and removing the local customizations and helpers now provided upstream. Added the calendar, DSGVO banner and image-editor blocks. @ericof 
+- Added Storybook coverage for `DocumentByLine` with publication, modification, and author states. @humanaice
+- Added Storybook coverage for the accessibility controls, including `ThemeToggle`, `FontSizeControls` and `HoverReaderControls`. @humanaice
+- Added `TeaserTemplate` and refactored existing Carousel and MediaCarousel listing block templates.
+- Added a showcase add-on that lists the components registered for each slot and lets a visitor switch between them from a floating panel. It lives in its own package and only loads when RAZZLE_VLT_SHOWCASE is set on the server, so it stays out of client sites. @ericof
+- Added and updated multiple blocks including DocumentByLine, HeroBlock, Listing (with Grid and Carousel templates), MainImageBlock, and QuoteBlock. @humanaice
+- Added custom hooks (`useAutoCollapse`, `useNavCollapse`, `useTheme`) and preferences utilities for UI behaviors.
+- Added new PostFooter component with its corresponding styles. @humanaice
+- Added new content type colors configuration, alongside various SCSS style improvements for blocks and components. @humanaice
+- Changed the post footer to show the brand slogan, brand message and footer logo configured on the site, replacing the placeholder text it shipped with. @ericof
+- Enhanced Navigation and Header components with updates to MenuItem, SubMenu, MobileTools, and FontSizeControls. @matheus
+- Implemented Accessibility Controls in Header, featuring ThemeToggle, FontSizeControls, HoverReaderControls, and text-to-speech support. @humanaice
+- Improved HeroBlock component including updates to schema, data handling, view, and added image information tests. @matheus
+- Introduced `DropdownMenu` component and its SCSS styles for general dropdown use cases in the theme.
+- Overhauled Navigation system with support for SubMenu, MenuItem sections, and mobile accessibility dropdowns. @humanaice
+- Refactored `HeaderBar` UI, including Accessibility Controls and Theme Toggle components, applying `react-doctor` optimizations.
+- Reorganized the header accessibility features into a dedicated header bar. The accessibility controls, language selector, theme toggle and user tools now render in a configurable `HeaderBar` (with a mobile dropdown), each toggled through `settings.scvlt.headerBar`, replacing the previous `headerTop` accessibility bar slot. @ericof
+- Updated Listing blocks with improvements in GridTemplate, CarouselTemplate, MediaCarouselTemplate, and added querystring results integration. @matheus
+- Updated SCNavigation, Header, and related components to improve layout and responsiveness.
+- Upgraded Volto to 19.1.6 and `@kitconcept/volto-light-theme` to 8.0.0-alpha.31, adopting the upstream component registry (`getVLTComponent`) and removing the local customizations and helpers now provided upstream. Added the calendar, DSGVO banner and image-editor blocks. @ericof
 
 #### Bugfix
 
@@ -525,22 +459,17 @@ No significant changes.
 
 #### Internal
 
-- Adjust spacing and typographic inheritance in the DropdownMenu. @humanaice 
-- Cleaned up obsolete Listing overrides (`GridTemplate.jsx`, `getAsyncData.js`, `withQuerystringResults.jsx`). 
-- Refactor HeroBlock to better use the default container space. @humanaice 
-- Refactor accessibility controls (HeaderBar, MobileTools) and Hover components for better usability. @humanaice 
-- Refactored base SCSS structure (added mixins, moved views) and updated project TypeScript definitions and configurations. 
-- Updated global theme variables, root configurations, typography, and SCSS structure for blocks and components. @humanaice 
-
+- Adjust spacing and typographic inheritance in the DropdownMenu. @humanaice
+- Cleaned up obsolete Listing overrides (`GridTemplate.jsx`, `getAsyncData.js`, `withQuerystringResults.jsx`).
+- Refactor HeroBlock to better use the default container space. @humanaice
+- Refactor accessibility controls (HeaderBar, MobileTools) and Hover components for better usability. @humanaice
+- Refactored base SCSS structure (added mixins, moved views) and updated project TypeScript definitions and configurations.
+- Updated global theme variables, root configurations, typography, and SCSS structure for blocks and components. @humanaice
 
 
 ### Project
 
-
 #### Feature
 
 - Changed the Docker Compose stack to run the published demo images from ghcr.io instead of building them locally, removing the ZEO service and its data volume, and made the stack hostname configurable through the STACK_HOSTNAME environment variable. @ericof [#7](https://github.com/simplesconsultoria/sc-volto-light-theme/pull/7)
-- Enabled the showcase add-on on the demo stack by setting RAZZLE_VLT_SHOWCASE on the frontend service. @ericof 
-
-
-
+- Enabled the showcase add-on on the demo stack by setting RAZZLE_VLT_SHOWCASE on the frontend service. @ericof

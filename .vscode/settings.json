@@ -1,5 +1,7 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
+  "eslint.workingDirectories": [
+    "./packages/volto-light-theme"
+  ],
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,
@@ -13,11 +15,13 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "ruff.organizeImports": true,
+  "ruff.configuration": "backend/pyproject.toml",
   "python-envs.workspaceSearchPaths": [
-    "backend/.venv"
+    ".venv"
   ],
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestArgs": [
+    "packages/sc-voltolighttheme/tests",
     "backend/tests"
   ],
   "python.testing.unittestEnabled": false,

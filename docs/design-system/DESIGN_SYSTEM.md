@@ -141,11 +141,11 @@ Stories and previews must wrap these components in their matching ancestor + gro
 
 ## 7. Per-project overlay (`ISCVLTThemeSchema` / `ISCVLTThemeDefinition`)
 
-`backend/src/sc/voltolighttheme/interfaces.py` defines two interfaces. `ISCVLTThemeSchema` has 4 fields (`name`, `description`, `color_groups`, `block_themes`): the control panel serves it and the code registers its records. `ISCVLTThemeDefinition` is that schema plus the 40 per-color fields of 1.0.0a15 and earlier, all optional: GenericSetup profiles name it, so old profiles keep importing and the passthrough fields (`font_family_secondary`, event/file/image colors) can be set. At runtime:
+`packages/sc-voltolighttheme/src/sc/voltolighttheme/interfaces.py` defines two interfaces. `ISCVLTThemeSchema` has 4 fields (`name`, `description`, `color_groups`, `block_themes`): the control panel serves it and the code registers its records. `ISCVLTThemeDefinition` is that schema plus the 40 per-color fields of 1.0.0a15 and earlier, all optional: GenericSetup profiles name it, so old profiles keep importing and the passthrough fields (`font_family_secondary`, event/file/image colors) can be set. At runtime:
 1. `src/config/settings.ts` adds the `sc.voltolighttheme.themeselector` behavior to `expand.inherit.behaviors` (dropping upstream `voltolighttheme.*` behaviors).
 2. `src/config/slots.ts` registers `Theming` into `aboveHeader`. Even on 404 routes (`errorContext`), `Theming` fetches `@inherit` from the site root (`''`) so branded colors persist on Not Found pages.
 3. `src/helpers/themeStyles.ts` compiles the theme into `:root` tokens + utility classes inside `<Helmet><style data-sc-theme="...">` and bridges `primary`/`secondary`/`accent`/`neutral` onto upstream's CSS tokens.
-4. `src/helpers/themesControlpanel.ts` strips **40** legacy per-color/font fields (`LEGACY_THEME_FIELDS`, matching `backend/src/sc/voltolighttheme/utils/legacy_themes.py`) from control panel forms while legacy passthrough records still feed CSS custom properties if stored.
+4. `src/helpers/themesControlpanel.ts` strips **40** legacy per-color/font fields (`LEGACY_THEME_FIELDS`, matching `packages/sc-voltolighttheme/src/sc/voltolighttheme/utils/legacy_themes.py`) from control panel forms while legacy passthrough records still feed CSS custom properties if stored.
 5. `src/index.ts` registers the 5 custom sidebar/controlpanel widgets (`style_simple_color`, `color_groups_widget`, `block_themes_widget`, `block_theme_widget`, `border_widget`).
 
 ---

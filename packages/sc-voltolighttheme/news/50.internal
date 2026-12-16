@@ -1,0 +1,1 @@
+Moved the package to `packages/sc-voltolighttheme`, in the repoplone 2.x layout; the `backend` app installs it from there. @ericof

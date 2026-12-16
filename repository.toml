@@ -1,5 +1,9 @@
+spec_version = "2"
+
 [repository]
 name = "sc-volto-light-theme"
+description = "Opinionated enhancements for @kitconcept/volto-light-theme"
+keywords = ["plone", "volto", "volto-light-theme", "theme"]
 changelog = "CHANGELOG.md"
 version = "version.txt"
 version_format = "semver"
@@ -10,23 +14,51 @@ compose = ["docker-compose.yml"]
 section = "Project"
 settings = "towncrier.toml"
 
-[backend.package]
-name = "sc.voltolighttheme"
+# The apps that develop the packages and build the images
+[[app]]
+name = "backend"
+type = "python-plone"
 path = "backend"
-code_path = "src/sc/voltolighttheme"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
 base_package = "Products.CMFPlone"
-publish = true
+changelog_package = "sc.voltolighttheme"
 
-[frontend.package]
-name = "@simplesconsultoria/volto-light-theme"
-path = "frontend/packages/volto-light-theme"
-code_path = "src"
-changelog = "frontend/packages/volto-light-theme/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-light-theme/towncrier.toml"
+[[app]]
+name = "frontend"
+type = "node-volto"
+path = "frontend"
 base_package = "@plone/volto"
-publish = true
+changelog_package = "@simplesconsultoria/volto-light-theme"
+
+# The packages, each in packages/, and the apps that install them
+[[package]]
+type = "python-plone"
+name = "sc.voltolighttheme"
+path = "packages/sc-voltolighttheme"
+code_path = "src/sc/voltolighttheme"
+changelog = "packages/sc-voltolighttheme/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "sc.voltolighttheme"
+towncrier.settings = "packages/sc-voltolighttheme/pyproject.toml"
+apps = ["backend"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@simplesconsultoria/volto-light-theme"
+path = "packages/volto-light-theme"
+code_path = "src"
+changelog = "packages/volto-light-theme/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@simplesconsultoria/volto-light-theme"
+towncrier.settings = "packages/volto-light-theme/towncrier.toml"
+apps = ["frontend"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
 
 [cookieplone]
 template = "monorepo_addon"

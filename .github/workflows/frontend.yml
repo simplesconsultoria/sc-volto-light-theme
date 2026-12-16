@@ -67,9 +67,9 @@ jobs:
   typecheck:
     name: "Frontend: Typecheck"
     runs-on: ubuntu-latest
-    # Fails on type errors in this repository's packages. Errors in Volto
-    # core and upstream add-on sources are printed but not counted; see
-    # frontend/scripts/typecheck.mjs.
+    # Fails on type errors in this repository's packages, in packages/. Errors
+    # in Volto core and upstream add-on sources are printed but not counted;
+    # see frontend/scripts/typecheck.mjs.
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
@@ -132,7 +132,10 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: ${{ inputs.image-name-suffix }}
-      working-directory: ${{ inputs.working-directory }}
+      # The image builds from the repository root, to copy the packages in
+      # packages/ next to the app.
+      working-directory: "."
+      dockerfile: ${{ inputs.working-directory }}/Dockerfile
       build-args: |
         VOLTO_VERSION=${{ inputs.volto-version }}
       push: ${{ github.event_name != 'pull_request' }}

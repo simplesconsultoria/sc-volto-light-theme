@@ -1,7 +1,7 @@
 [project]
-name = "sc.voltolighttheme"
+name = "demo"
 dynamic = ["version"]
-description = "Opinionated enhancements for @kitconcept/volto-light-theme"
+description = "Demo project of sc.voltolighttheme: a Plone site to develop and try the theme."
 readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.12"
@@ -29,10 +29,10 @@ classifiers = [
 dependencies = [
     "Products.CMFPlone",
     "plone.api",
+    "plone.exportimport",
     "plone.restapi",
     "plone.volto",
-    "kitconcept.voltolighttheme>=8.1.4",
-    "plonegovbr.socialmedia>=3.1.0",
+    "sc.voltolighttheme",
 ]
 
 [project.optional-dependencies]
@@ -47,7 +47,6 @@ test = [
 
 [project.urls]
 Homepage = "https://github.com/simplesconsultoria/sc-volto-light-theme"
-PyPI = "https://pypi.org/project/sc.voltolighttheme"
 Source = "https://github.com/simplesconsultoria/sc-volto-light-theme"
 Tracker = "https://github.com/simplesconsultoria/sc-volto-light-theme/issues"
 
@@ -59,7 +58,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/sc/voltolighttheme/__init__.py"
+path = "src/demo/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -74,46 +73,7 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/sc"]
-
-[tool.towncrier]
-directory = "news/"
-filename = "CHANGELOG.md"
-start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## {version} ({project_date})"
-template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/simplesconsultoria/sc-volto-light-theme/issues/{issue})"
-underlines = ["", "", ""]
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking changes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "New features:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Bug fixes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Internal:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentation:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "tests"
-name = "Tests"
-showcontent = true
+packages = ["src/demo"]
 
 [tool.ruff]
 target-version = "py312"
@@ -165,15 +125,12 @@ order-by-type = false
 preview = true
 
 [tool.ruff.lint.per-file-ignores]
-# S105: "token" is a vocabulary term in Plone, not a secret — the theme
-# selector serializes to {token, title, value}.
-"tests/*" = ["E501", "RUF001", "S101", "S105"]
+"tests/*" = ["E501", "RUF001", "S101"]
 
 [tool.check-manifest]
 ignore = [
     ".editorconfig",
     ".flake8",
-    "dependabot.yml",
     "mx.ini",
 ]
 
@@ -181,9 +138,6 @@ ignore = [
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source_pkgs = ["sc.voltolighttheme", "tests"]
+source_pkgs = ["demo", "tests"]
 branch = true
 parallel = true
-omit = [
-  "src/sc/voltolighttheme/locales/*.py",
-]

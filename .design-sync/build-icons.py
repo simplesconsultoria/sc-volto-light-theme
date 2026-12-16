@@ -24,7 +24,7 @@ import re
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PKG_REAL = ROOT / "frontend/packages/volto-light-theme"
+PKG_REAL = ROOT / "packages/volto-light-theme"
 
 
 def resolve_pkg(name: str) -> pathlib.Path | None:

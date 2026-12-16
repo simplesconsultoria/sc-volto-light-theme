@@ -62,7 +62,7 @@ Voila! Your Plone site should be live and kicking! 🎉
 Deploy a local Docker Compose environment that includes the following.
 
 - Docker images for Backend and Frontend 🖼️
-- A stack with a Traefik router and a PostgreSQL database 🗃️
+- A stack with a Traefik router 🗃️
 - Accessible at [http://sc-volto-light-theme.localhost](http://sc-volto-light-theme.localhost) 🌐
 
 Run the following commands in a shell session.
@@ -166,23 +166,48 @@ And... you're all set! Your Plone site is up and running locally! 🚀
     | `<group>_accent_color_<mode>` | `accent_color_<mode>` |
     | `font_family_primary` | `font_family` of each group |
 
-    Leave out `block_themes` to get the defaults, `default` and `alternative`. `profiles/initial/registry/sc.voltolighttheme.themes.xml` in this repository is a complete example.
+    Leave out `block_themes` to get the defaults, `default` and `alternative`. `backend/src/demo/profiles/initial/registry/sc.voltolighttheme.themes.xml` in this repository is a complete example.
 
 ## Project structure 🏗️
 
-This monorepo consists of the following distinct sections:
+The repository follows the repoplone 2.x layout: the packages it publishes live in `packages/`, and the apps that develop them and build the container images live in `backend/` and `frontend/`. `repository.toml` describes both.
 
-- **backend**: Houses the API and Plone installation, utilizing pip instead of buildout, and includes a policy package named sc.voltolighttheme.
-- **frontend**: Contains the React (Volto) package.
-- **devops**: Encompasses Docker stack, Ansible playbooks, and cache settings.
-- **docs**: Scaffold for writing documentation for your project.
+| Folder | What it is | Published |
+| --- | --- | --- |
+| `packages/sc-voltolighttheme` | The Plone add-on `sc.voltolighttheme`: behaviors, control panel, profiles, example content and its tests. | PyPI |
+| `packages/volto-light-theme` | The Volto add-on `@simplesconsultoria/volto-light-theme`: blocks, components, theme and its unit tests. | npm |
+| `packages/showcase` | `@simplesconsultoria/showcase`, the settings showcase used by the demo site. | No |
+| `backend` | The `demo` Plone project: installs `sc.voltolighttheme` from `packages/` (through `mx.ini`), creates the demo site and runs the acceptance backend. | No (container image) |
+| `frontend` | The Volto app: checks out Volto in `frontend/core`, installs the packages from `packages/` in its pnpm workspace, and runs Storybook and the Playwright acceptance tests in `frontend/acceptance`. | No (container image) |
+| `docs` | Design system documentation. | No |
 
-### Why this structure? 🤔
+The Python virtual environment is `.venv`, at the root of the repository.
+The container images build from the root of the repository, so each Dockerfile can copy the packages next to its app:
 
-- All necessary codebases to run the site are contained within the repository (excluding existing add-ons for Plone and React).
-- Specific GitHub Workflows are triggered based on changes in each codebase (refer to .github/workflows).
-- Simplifies the creation of Docker images for each codebase.
-- Demonstrates Plone installation/setup without buildout.
+```shell
+make build-images
+# or, for one image
+docker build . -f backend/Dockerfile
+docker build . -f frontend/Dockerfile
+```
+
+### Change log
+
+Each package has its own change log and news folder:
+
+| Package | News folder | Change log |
+| --- | --- | --- |
+| `sc.voltolighttheme` | `packages/sc-voltolighttheme/news` | `packages/sc-voltolighttheme/CHANGELOG.md` |
+| `@simplesconsultoria/volto-light-theme` | `packages/volto-light-theme/news` | `packages/volto-light-theme/CHANGELOG.md` |
+| The repository (CI, apps, documentation) | `news` | — |
+
+`CHANGELOG.md`, at the root, gathers them, with one section per package (named after the package) and a `Project` section for the repository.
+The section names come from `towncrier.section` in `repository.toml`.
+
+### Releases
+
+`repoplone release` bumps the versions, builds the change logs, tags and creates the GitHub release.
+The `Release` workflow then publishes `sc.voltolighttheme` to PyPI and `@simplesconsultoria/volto-light-theme` to npm with trusted publishing: no token is stored in the repository.
 
 ## Code quality assurance 🧐
 
@@ -202,13 +227,13 @@ make format
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml), [`packages/sc-voltolighttheme/pyproject.toml`](./packages/sc-voltolighttheme/pyproject.toml) |
 | backend | `zpretty` | XML and ZCML formatting  | -- |
-| frontend | ESLint | Fixes most common frontend issues | [`frontend/.eslintrc.js`](.frontend/.eslintrc.js) |
-| frontend | prettier | Format JS and Typescript code  | [`frontend/.prettierrc`](.frontend/.prettierrc) |
-| frontend | Stylelint | Format Styles (css, less, sass)  | [`frontend/.stylelintrc`](.frontend/.stylelintrc) |
+| frontend | ESLint | Fixes most common frontend issues | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
+| frontend | prettier | Format JS and Typescript code  | [`.prettierrc`](./.prettierrc) |
+| frontend | Stylelint | Format Styles (css, less, sass)  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
 
-Formatters can also be run within the `backend` or `frontend` folders.
+Formatters can also be run within the `backend` or `frontend` folders: each one covers its app and the packages it installs.
 
 ### Linting the codebase
 or `lint`:
@@ -219,15 +244,36 @@ make lint
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml), [`packages/sc-voltolighttheme/pyproject.toml`](./packages/sc-voltolighttheme/pyproject.toml) |
 | backend | Pyroma | Checks Python package metadata  | -- |
 | backend | check-python-versions | Checks Python version information  | -- |
 | backend | `zpretty` | Checks XML and ZCML formatting  | -- |
-| frontend | ESLint | Checks JS / Typescript lint | [`frontend/.eslintrc.js`](.frontend/.eslintrc.js) |
-| frontend | prettier | Check JS / Typescript formatting  | [`frontend/.prettierrc`](.frontend/.prettierrc) |
-| frontend | Stylelint | Check Styles (css, less, sass) formatting  | [`frontend/.stylelintrc`](.frontend/.stylelintrc) |
+| frontend | ESLint | Checks JS / Typescript lint | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
+| frontend | prettier | Check JS / Typescript formatting  | [`.prettierrc`](./.prettierrc) |
+| frontend | Stylelint | Check Styles (css, less, sass) formatting  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
 
 Linters can be run individually within the `backend` or `frontend` folders.
+
+## Tests 🧪
+
+```shell
+make test
+```
+
+runs the tests of the backend (`sc.voltolighttheme`, in `packages/sc-voltolighttheme/tests`, and the demo project, in `backend/tests`) and the unit tests of the frontend packages.
+
+### Acceptance tests
+
+The acceptance tests use [Playwright](https://playwright.dev/), in `frontend/acceptance/tests`.
+Run each of these in its own shell session:
+
+```shell
+make acceptance-backend-start      # the demo project's acceptance layer, on port 55001
+make acceptance-frontend-dev-start # Volto on port 3000, against that backend
+make acceptance-test               # Playwright in interactive mode
+```
+
+Install the browser Playwright uses once, with `make -C frontend install-acceptance`.
 
 ## Internationalization 🌐
 

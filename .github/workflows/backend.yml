@@ -25,13 +25,49 @@ on:
 
 jobs:
 
+  # The demo project in `backend` and the add-on in
+  # `packages/sc-voltolighttheme`. plone/meta's backend-lint runs
+  # `make install` in the folder it lints, and the add-on folder has no
+  # Makefile, so its checks run here.
   lint:
-    name: "Backend: Lint"
-    uses: plone/meta/.github/workflows/backend-lint.yml@2.x
-    with:
-      python-version: ${{ inputs.python-version }}
-      plone-version: ${{ inputs.plone-version }}
-      working-directory: ${{ inputs.working-directory }}
+    name: "Backend: Lint ${{ matrix.folder }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: ['backend', 'packages/sc-voltolighttheme']
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
+        with:
+          python-version: ${{ inputs.python-version }}
+          working-directory: ${{ matrix.folder }}
+
+      - name: Check formatting
+        if: ${{ success() || failure() }}
+        run: uvx ruff@latest format --diff
+
+      - name: Check lint
+        if: ${{ success() || failure() }}
+        run: uvx ruff@latest check --diff
+
+      - name: Check XML / ZCML
+        if: ${{ success() || failure() }}
+        run: uvx --python '>=3.11' --from 'zpretty>=5.0.0' zpretty --check src
+
+      - name: Check Package Metadata
+        if: ${{ success() || failure() }}
+        run: uvx pyroma@latest -d .
+
+      - name: Check Python Versions
+        if: ${{ success() || failure() }}
+        run: uvx check-python-versions@latest .
 
   i18n:
     name: "Backend: i18n"
@@ -92,7 +128,10 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: ${{ inputs.image-name-suffix }}
-      working-directory: ${{ inputs.working-directory }}
+      # The image builds from the repository root, to copy the add-on in
+      # packages/ next to the demo project.
+      working-directory: "."
+      dockerfile: ${{ inputs.working-directory }}/Dockerfile
       build-args: |
         PLONE_VERSION=${{ inputs.plone-version }}
         SEED=${{ github.run_id }}

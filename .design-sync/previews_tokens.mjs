@@ -30,7 +30,7 @@ export async function resolve(specifier, context, next) {
 register(`data:text/javascript,${encodeURIComponent(HOOKS)}`, import.meta.url);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'frontend/packages/volto-light-theme/src');
+const SRC = path.join(ROOT, 'packages/volto-light-theme/src');
 
 const blockThemes = await import(pathToFileURL(path.join(SRC, 'config/blockThemes.ts')).href);
 const themeStyles = await import(pathToFileURL(path.join(SRC, 'helpers/themeStyles.ts')).href);
