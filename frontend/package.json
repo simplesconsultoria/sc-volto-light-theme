@@ -20,18 +20,20 @@
     "i18n": "pnpm --filter @simplesconsultoria/volto-light-theme i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
     "test": "pnpm --filter @simplesconsultoria/volto-light-theme exec vitest",
     "test-showcase": "pnpm --filter @simplesconsultoria/showcase exec vitest",
-    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 'packages/**/{src,tests}/**/*.{js,jsx,ts,tsx}'",
-    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix 'packages/**/{src,tests}/**/*.{js,jsx,ts,tsx}'",
-    "prettier": "prettier --check 'packages/**/{src,tests}/**/*.{js,jsx,ts,tsx}'",
-    "prettier:fix": "prettier --write 'packages/**/{src,tests}/**/*.{js,jsx,ts,tsx}' ",
-    "stylelint": "stylelint 'packages/**/src/**/*.{css,scss,less}' --allow-empty-input",
-    "stylelint:fix": "stylelint 'packages/**/src/**/*.{css,scss,less}' --fix --allow-empty-input",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/volto-light-theme/src/**/*.{js,jsx,ts,tsx}' '../packages/volto-light-theme/tests/**/*.{js,jsx,ts,tsx}' '../packages/showcase/src/**/*.{js,jsx,ts,tsx}' '../packages/showcase/tests/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/volto-light-theme/src/**/*.{js,jsx,ts,tsx}' '../packages/volto-light-theme/tests/**/*.{js,jsx,ts,tsx}' '../packages/showcase/src/**/*.{js,jsx,ts,tsx}' '../packages/showcase/tests/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/volto-light-theme/src/**/*.{js,jsx,ts,tsx}' '../packages/volto-light-theme/tests/**/*.{js,jsx,ts,tsx}' '../packages/showcase/src/**/*.{js,jsx,ts,tsx}' '../packages/showcase/tests/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/volto-light-theme/src/**/*.{js,jsx,ts,tsx}' '../packages/volto-light-theme/tests/**/*.{js,jsx,ts,tsx}' '../packages/showcase/src/**/*.{js,jsx,ts,tsx}' '../packages/showcase/tests/**/*.{js,jsx,ts,tsx}'",
+    "stylelint": "stylelint --config .stylelintrc '../packages/volto-light-theme/src/**/*.{css,scss,less}' '../packages/showcase/src/**/*.{css,scss,less}' --allow-empty-input",
+    "stylelint:fix": "stylelint --config .stylelintrc '../packages/volto-light-theme/src/**/*.{css,scss,less}' '../packages/showcase/src/**/*.{css,scss,less}' --fix --allow-empty-input",
     "dry-release": "pnpm --filter @simplesconsultoria/volto-light-theme dry-release",
     "release": "pnpm --filter @simplesconsultoria/volto-light-theme release",
     "release-major-alpha": "pnpm --filter @simplesconsultoria/volto-light-theme release-major-alpha",
     "release-alpha": "pnpm --filter @simplesconsultoria/volto-light-theme release-alpha",
     "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
-    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook"
+    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
   },
   "dependencies": {
     "@plone/volto": "workspace:*",
@@ -40,7 +42,8 @@
     "@simplesconsultoria/showcase": "workspace:*"
   },
   "devDependencies": {
-    "mrs-developer": "^2.2.0"
+    "mrs-developer": "^2.2.0",
+    "@playwright/test": "^1.66.0"
   },
   "pnpm": {
     "overrides": {
@@ -49,12 +52,12 @@
       "webpack": "catalog:"
     },
     "ignoredBuiltDependencies": [
-      "@parcel/watcher"
+      "@parcel/watcher",
+      "cypress"
     ],
     "onlyBuiltDependencies": [
       "core-js",
       "core-js-pure",
-      "cypress",
       "es5-ext",
       "esbuild",
       "full-icu",

@@ -3,8 +3,8 @@
   "shape": "storybook",
   "storybookConfigDir": "/Users/ericof/Projects/SimplesConsultoria/Code/sc-volto-light-theme/frontend/.storybook",
   "storybookStatic": "/Users/ericof/Projects/SimplesConsultoria/Code/sc-volto-light-theme/.design-sync/sb-reference",
-  "entry": "/Users/ericof/Projects/SimplesConsultoria/Code/sc-volto-light-theme/frontend/packages/volto-light-theme/src/storybook/dsEntry.ts",
-  "srcDir": "frontend/packages/volto-light-theme/src",
+  "entry": "packages/volto-light-theme/src/storybook/dsEntry.ts",
+  "srcDir": "packages/volto-light-theme/src",
   "cssEntry": "dist/theme.css",
   "provider": {
     "component": "DsPreviewProvider"

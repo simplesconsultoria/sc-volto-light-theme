@@ -1,87 +1,34 @@
-# sc.voltolighttheme
+# Simples Consultoria VLT: demo project
 
-Opinionated enhancements for @kitconcept/volto-light-theme
+The `backend` app of this repository: `demo`, a Plone project to develop and try [`sc.voltolighttheme`](../packages/sc-voltolighttheme/).
+It is not published.
 
-## Features
+`demo` installs the add-on from `../packages/sc-voltolighttheme`, through `mx.ini`, and has two profiles:
 
-TODO: List our awesome features
+- `demo:default` installs `sc.voltolighttheme:default`.
+- `demo:initial` imports the example content of the demo site, from `src/demo/setuphandlers/examplecontent`, and adds the `natal` (Christmas) theme.
 
-## Installation
+`make create-site` creates the Plone site `Plone`, for the Volto frontend in `../frontend`, with both profiles.
+Set `EXAMPLE_CONTENT=0` to create the site without the example content.
+`make update-example-content` exports the content of that site back into `src/demo/setuphandlers/examplecontent`.
 
-Install sc.voltolighttheme with uv.
+## Development
 
-```shell
-uv add sc.voltolighttheme
-```
-
-Create the Plone site.
-
-```shell
-make create-site
-```
-
-## Contribute
-
-- [Issue tracker](https://github.com/simplesconsultoria/sc-volto-light-theme/issues)
-- [Source code](https://github.com/simplesconsultoria/sc-volto-light-theme/)
-
-### Prerequisites ✅
-
--   An [operating system](https://6.docs.plone.org/install/create-project-cookieplone.html#prerequisites-for-installation) that runs all the requirements mentioned.
--   [uv](https://6.docs.plone.org/install/create-project-cookieplone.html#uv)
--   [Make](https://6.docs.plone.org/install/create-project-cookieplone.html#make)
--   [Git](https://6.docs.plone.org/install/create-project-cookieplone.html#git)
--   [Docker](https://docs.docker.com/get-started/get-docker/) (optional)
-
-### Installation 🔧
-
-1.  Clone this repository.
-
-    ```shell
-    git clone git@github.com:simplesconsultoria/sc-volto-light-theme.git
-    cd sc-volto-light-theme/backend
-    ```
-
-2.  Install this code base.
-
-    ```shell
-    make install
-    ```
-
-
-### Add features using `plonecli` or `bobtemplates.plone`
-
-This package provides markers as strings (`<!-- extra stuff goes here -->`) that are compatible with [`plonecli`](https://github.com/plone/plonecli) and [`bobtemplates.plone`](https://github.com/plone/bobtemplates.plone).
-These markers act as hooks to add all kinds of features through subtemplates, including behaviors, control panels, upgrade steps, or other subtemplates from `bobtemplates.plone`.
-`plonecli` is a command line client for `bobtemplates.plone`, adding autocompletion and other features.
-
-To add a feature as a subtemplate to your package, use the following command pattern.
+From the root of the repository:
 
 ```shell
-make add <template_name>
+make backend-install
+make backend-start
 ```
 
-For example, you can add a content type to your package with the following command.
+The virtual environment is in `.venv`, at the root of the repository.
+
+`make test` runs the tests of the add-on, in `../packages/sc-voltolighttheme/tests`, and those of the demo project, in `tests`.
+
+`make acceptance-backend-start` starts the backend of the acceptance tests on port 55001, with the layer `demo.testing.ACCEPTANCE_TESTING`.
+
+The container images build from the root of the repository, so they can copy the add-on next to the demo project:
 
 ```shell
-make add content_type
+docker build . -f backend/Dockerfile
 ```
-
-You can add a behavior with the following command.
-
-```shell
-make add behavior
-```
-
-```{seealso}
-You can check the list of available subtemplates in the [`bobtemplates.plone` `README.md` file](https://github.com/plone/bobtemplates.plone/?tab=readme-ov-file#provided-subtemplates).
-See also the documentation of [Mockup and Patternslib](https://6.docs.plone.org/classic-ui/mockup.html) for how to build the UI toolkit for Classic UI.
-```
-
-## License
-
-The project is licensed under GPLv2.
-
-## Credits and acknowledgements 🙏
-
-Generated using [Cookieplone (2.0.0b3)](https://github.com/plone/cookieplone) and [cookieplone-templates (66a74c3)](https://github.com/plone/cookieplone-templates/commit/66a74c3744f84b177401b25836d3702c2ef1b5f3) on 2026-07-08 13:45:31.124592. A special thanks to all contributors and supporters!

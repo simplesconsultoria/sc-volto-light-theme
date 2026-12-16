@@ -16,7 +16,7 @@
   `@root/reducers` lets `@plone/volto/storybook`'s RealStoreWrapper bundle cleanly.
 */
 {
-  "extends": "../frontend/packages/volto-light-theme/tsconfig.json",
+  "extends": "../packages/volto-light-theme/tsconfig.json",
   "compilerOptions": {
     "paths": {
       "@plone/registry": ["./nm-overlay/@plone/registry/index.js"],
@@ -126,7 +126,7 @@
       ],
       "@simplesconsultoria/volto-light-theme/icons/*": ["./.cache/sc-icons/*"],
       "@simplesconsultoria/volto-light-theme/*": [
-        "../frontend/packages/volto-light-theme/src/*"
+        "../packages/volto-light-theme/src/*"
       ]
     }
   }

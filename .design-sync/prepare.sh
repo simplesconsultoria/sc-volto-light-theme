@@ -2,12 +2,12 @@
 # Prepare all build artifacts required for Claude Design / Storybook export:
 #   1. SVG -> JS icon twins in `.design-sync/.cache/`
 #   2. Synthetic `node_modules` overlay in `.design-sync/nm-overlay/`
-#   3. Standalone compiled stylesheet + fonts in `frontend/packages/volto-light-theme/dist/`
+#   3. Standalone compiled stylesheet + fonts in `packages/volto-light-theme/dist/`
 #   4. TypeScript declarations (`dist/src/storybook/dsEntry.d.ts`) + package root `index.d.ts`
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PKG_DIR="$ROOT/frontend/packages/volto-light-theme"
+PKG_DIR="$ROOT/packages/volto-light-theme"
 
 echo "==> [1/4] Generating icon JS modules..."
 python3 "$ROOT/.design-sync/build-icons.py"

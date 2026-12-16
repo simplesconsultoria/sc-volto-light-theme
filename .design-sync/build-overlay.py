@@ -29,7 +29,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OVERLAY = ROOT / ".design-sync/nm-overlay"
 CACHE = ROOT / ".design-sync/.cache"
 PKG = "@simplesconsultoria/volto-light-theme"
-PKG_REAL = ROOT / "frontend/packages/volto-light-theme"
+PKG_REAL = ROOT / "packages/volto-light-theme"
 SOURCES = [
     PKG_REAL / "node_modules",
     ROOT / "frontend/node_modules",

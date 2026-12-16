@@ -1,0 +1,1 @@
+Replaced the Cypress acceptance tests with Playwright, in `frontend/acceptance`, and run them in CI against the acceptance layer of the demo project. @ericof

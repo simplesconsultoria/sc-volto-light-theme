@@ -2,7 +2,7 @@
 
 Machine-extracted inventory of `@simplesconsultoria/volto-light-theme`.
 
-Every row and count is derived from source by reading or probing the runtime registry. Evidence paths are relative to `frontend/packages/volto-light-theme/` unless noted otherwise. `[V 2026-11-11]` marks facts verified against the working tree on that date.
+Every row and count is derived from source by reading or probing the runtime registry. Evidence paths are relative to `packages/volto-light-theme/` unless noted otherwise. `[V 2026-11-11]` marks facts verified against the working tree on that date.
 
 - **Package:** `@simplesconsultoria/volto-light-theme@1.0.0-alpha.17` (declares 16 Volto `addons` in `package.json`)
 - **Upstream:** `@kitconcept/volto-light-theme@8.1.4` (`package.json` `theme` field and installed dependency)
@@ -251,7 +251,7 @@ Defined in `src/config/blockThemes.ts` for the 2nd Color Group layer alongside r
 
 ### 4.3 `--theme-*` & background-layer consumption `[V 2026-11-11]`
 
-Counted across `@kitconcept/volto-light-theme@8.1.4/src/theme/**/*.scss` and `frontend/packages/volto-light-theme/src/theme/**/*.scss` (`var(\s*--theme-[a-zA-Z0-9-]+` multiline-aware):
+Counted across `@kitconcept/volto-light-theme@8.1.4/src/theme/**/*.scss` and `packages/volto-light-theme/src/theme/**/*.scss` (`var(\s*--theme-[a-zA-Z0-9-]+` multiline-aware):
 
 | property | upstream VLT 8.1.4 | `sc-vlt` SCSS | notes |
 |---|---|---|---|
@@ -419,8 +419,8 @@ Heading rules (`_typography.scss`):
 
 ## 7. Controlpanel overlay, helpers & customizations `[V 2026-11-11]`
 
-- **Backend schema** (`backend/src/sc/voltolighttheme/interfaces.py` → `ISCVLTThemeSchema`): **4 fields** — `name`, `description`, `color_groups` (`JSONField`, fieldset `colorgroups`), `block_themes` (`JSONField`, fieldset `blockthemes`).
-- **Legacy migration bridge** (`backend/src/sc/voltolighttheme/utils/legacy_themes.py`): documents `33` `LEGACY_MIGRATED_FIELDS` (32 color fields across `primary`/`secondary`/`accent`/`neutral` + `font_family_primary`) and `7` `LEGACY_PASSTHROUGH_FIELDS` (`font_family_secondary`, `event_color_{light,dark}`, `file_color_{light,dark}`, `image_color_{light,dark}`).
+- **Backend schema** (`packages/sc-voltolighttheme/src/sc/voltolighttheme/interfaces.py` → `ISCVLTThemeSchema`): **4 fields** — `name`, `description`, `color_groups` (`JSONField`, fieldset `colorgroups`), `block_themes` (`JSONField`, fieldset `blockthemes`).
+- **Legacy migration bridge** (`packages/sc-voltolighttheme/src/sc/voltolighttheme/utils/legacy_themes.py`): documents `33` `LEGACY_MIGRATED_FIELDS` (32 color fields across `primary`/`secondary`/`accent`/`neutral` + `font_family_primary`) and `7` `LEGACY_PASSTHROUGH_FIELDS` (`font_family_secondary`, `event_color_{light,dark}`, `file_color_{light,dark}`, `image_color_{light,dark}`).
 - **Controlpanel schema filter** (`src/helpers/themesControlpanel.ts`): `LEGACY_THEME_FIELDS` (`40` keys) strips all legacy fields from the edit/add/clone form and binds `color_groups_widget` and `block_themes_widget`.
 - **Stylesheet emitter** (`src/helpers/themeStyles.ts`): `themeStyleSheet(settings)` emits four concatenated parts: `:root` variables (validated hex/`isSafeCssValue` overrides + `colorGroupCustomProperties` + bridged `--{primary,secondary,accent,neutral}-*` + `--font-family-primary` + `blockThemeCustomProperties`), `colorGroupUtilityClasses`, `blockThemeUtilityClasses`, and `colorGroupResponsiveImageRules` (`@media (max-width: 768px)`, `[data-theme='dark']`, `@media (prefers-color-scheme: dark)`).
 - **Slot registration** (`src/config/slots.ts` & `src/components/Theming/Theming.tsx`): registers `Theming` into `aboveHeader`, reads `sc.voltolighttheme.themeselector` via `useLiveData` (fetching `@inherit` from `''` on 404 via `errorContext`), and syncs `config.blocks.blockThemes` and `config.blocks.colorGroups`.
@@ -457,7 +457,7 @@ Heading rules (`_typography.scss`):
 - `src/storybook/dsEntry.ts` exports **28** symbols (`DsPreviewProvider`, `StyledBlock`, `StylingMatrix`, `MainImageBlockView`, plus 24 standalone view/UI components).
 - `docs/design-system/previews/` holds **7** standalone preview documents (`@dsCard` groups: `Colors` → `colors.html`, `block-themes.html`; `Type` → `typography.html`; `Components` → `block-byline.html`, `block-hero.html`, `block-main-image.html`, `block-quote.html`).
 
-### 8.3 Test suite (`frontend/packages/volto-light-theme/tests/`)
+### 8.3 Test suite (`packages/volto-light-theme/tests/`)
 
 **63 files** total (**60** `.test.*` Vitest spec files + `README.md` + `support/*` fixtures) covering theme tokens/contracts (`blockThemes.test.ts`, `themeStyles.test.ts`), block width/borders, widgets (`BlockThemeWidget`, `BorderWidget`, `ColorGroupsWidget`, `BlockThemesWidget`, `SimpleColorPickerWidget`), blocks (`HeroBlock`, `CustomGrid`, `DocumentByLine`, `MainImageBlock`, `QuoteBlock`, `EventMetadata`, `Listing/*`, `Search`, `Separator`), navigation, header bar, a11y preferences, and Storybook showcase regression tests (`test-showcase`).
 

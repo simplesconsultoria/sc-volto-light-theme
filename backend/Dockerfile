@@ -1,14 +1,17 @@
 # syntax=docker/dockerfile:1
 ARG SEED=1000
-ARG PLONE_VERSION=6.2.1
+ARG PLONE_VERSION=6.2.4
 FROM plone/server-builder:${PLONE_VERSION} AS builder
 
 WORKDIR /app
 
 
-# Add local code
-COPY scripts/ scripts/
-COPY . src
+# Built from the repository root: `docker build . -f backend/<Dockerfile>`.
+# The demo project goes to `src`, and the add-on to
+# `packages/sc-voltolighttheme`, where `../packages` in `mx.ini` finds it.
+COPY backend/scripts/ scripts/
+COPY backend src
+COPY packages/sc-voltolighttheme packages/sc-voltolighttheme
 
 # Install local requirements and pre-compile mo files
 RUN <<EOT

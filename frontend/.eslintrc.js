@@ -17,8 +17,9 @@ const addonAliases = Object.keys(registry.packages).map((o) => [
 ]);
 
 module.exports = {
-  // Build output — see .prettierignore.
-  ignorePatterns: ['packages/*/dist'],
+  // Build output of the design-system export, in the packages of this
+  // repository.
+  ignorePatterns: ['dist/'],
   extends: `${coreLocation}/packages/volto/.eslintrc`,
   rules: {
     'import/no-unresolved': 1,
@@ -32,7 +33,11 @@ module.exports = {
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
             '@simplesconsultoria/volto-light-theme',
-            './packages/volto-light-theme/src',
+            `${projectRootPath}/../packages/volto-light-theme/src`,
+          ],
+          [
+            '@simplesconsultoria/showcase',
+            `${projectRootPath}/../packages/showcase/src`,
           ],
           ...addonAliases,
         ],

@@ -1,0 +1,1 @@
+Moved the Dependabot configuration to `.github/dependabot.yml`, where Dependabot reads it, and labeled its pull requests `dependencies`, `github_actions` and `skip changelog`. @ericof

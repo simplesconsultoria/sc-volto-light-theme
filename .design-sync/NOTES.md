@@ -44,7 +44,7 @@ The converter reads `<pkg>/index.d.ts` via realpath. `prepare.sh` cleans stale `
 
 ### 5. Compiled CSS & fonts (`build-css.sh`)
 
-Compiles `vlt` + `sc-vlt` SCSS into `frontend/packages/volto-light-theme/dist/theme.css` (~3.35 MB) via `--load-path` + `.design-sync/.cache/scss-stubs` (stubbing `addonsThemeCustomizations*`, `volto-slate`, `volto-social-media` SCSS), rewrites `~...` webpack tilde imports, and copies 83 font and specimen files (9 `Inter-*.ttf` + 74 Metropolis files) solely from upstream `@kitconcept/volto-light-theme/src/theme/fonts` into `dist/fonts/`.
+Compiles `vlt` + `sc-vlt` SCSS into `packages/volto-light-theme/dist/theme.css` (~3.35 MB) via `--load-path` + `.design-sync/.cache/scss-stubs` (stubbing `addonsThemeCustomizations*`, `volto-slate`, `volto-social-media` SCSS), rewrites `~...` webpack tilde imports, and copies 83 font and specimen files (9 `Inter-*.ttf` + 74 Metropolis files) solely from upstream `@kitconcept/volto-light-theme/src/theme/fonts` into `dist/fonts/`.
 
 ### 6. Runtime context (`dsGlobals.ts`, `dsConfig.ts`, `DsPreviewProvider.tsx`)
 
@@ -67,5 +67,5 @@ When running the external converter, invoke from `frontend/core/packages/volto` 
 ## Re-sync notes
 
 - **`config.json` absolute paths**: `storybookConfigDir`, `storybookStatic`, and `entry` hold machine-specific paths for running outside repo root; rewrite them for a new checkout before invoking the converter.
-- **Gitignored outputs**: `.design-sync/nm-overlay/`, `.design-sync/.cache/`, `.design-sync/sb-reference/`, `frontend/packages/volto-light-theme/dist/`, and `frontend/packages/volto-light-theme/index.d.ts` must be regenerated via `./.design-sync/prepare.sh` after any fresh clone, `pnpm install`, SCSS change, icon addition, or customization edit.
+- **Gitignored outputs**: `.design-sync/nm-overlay/`, `.design-sync/.cache/`, `.design-sync/sb-reference/`, `packages/volto-light-theme/dist/`, and `packages/volto-light-theme/index.d.ts` must be regenerated via `./.design-sync/prepare.sh` after any fresh clone, `pnpm install`, SCSS change, icon addition, or customization edit.
 - **Never sync into a project with manual edits**: converter reconciliation deletes untracked components in Claude Design.
