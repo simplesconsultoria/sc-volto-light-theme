@@ -173,7 +173,6 @@ preview = true
 ignore = [
     ".editorconfig",
     ".flake8",
-    "dependabot.yml",
     "mx.ini",
 ]
 

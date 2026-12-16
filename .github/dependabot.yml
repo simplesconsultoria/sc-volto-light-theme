@@ -6,3 +6,8 @@ updates:
     schedule:
       # Check for updates to GitHub Actions every week
       interval: "weekly"
+    labels:
+      - "dependencies"
+      - "github_actions"
+      # The changelog workflow needs no news fragment for these pull requests
+      - "skip changelog"
